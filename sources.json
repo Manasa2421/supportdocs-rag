@@ -1,0 +1,52 @@
+[
+  {
+    "id": "interpreter",
+    "title": "Using the Python Interpreter",
+    "url": "https://docs.python.org/3.12/tutorial/interpreter.html"
+  },
+  {
+    "id": "introduction",
+    "title": "An Informal Introduction to Python",
+    "url": "https://docs.python.org/3.12/tutorial/introduction.html"
+  },
+  {
+    "id": "controlflow",
+    "title": "More Control Flow Tools",
+    "url": "https://docs.python.org/3.12/tutorial/controlflow.html"
+  },
+  {
+    "id": "datastructures",
+    "title": "Data Structures",
+    "url": "https://docs.python.org/3.12/tutorial/datastructures.html"
+  },
+  {
+    "id": "modules",
+    "title": "Modules",
+    "url": "https://docs.python.org/3.12/tutorial/modules.html"
+  },
+  {
+    "id": "inputoutput",
+    "title": "Input and Output",
+    "url": "https://docs.python.org/3.12/tutorial/inputoutput.html"
+  },
+  {
+    "id": "errors",
+    "title": "Errors and Exceptions",
+    "url": "https://docs.python.org/3.12/tutorial/errors.html"
+  },
+  {
+    "id": "classes",
+    "title": "Classes",
+    "url": "https://docs.python.org/3.12/tutorial/classes.html"
+  },
+  {
+    "id": "stdlib",
+    "title": "Brief Tour of the Standard Library",
+    "url": "https://docs.python.org/3.12/tutorial/stdlib.html"
+  },
+  {
+    "id": "venv",
+    "title": "Virtual Environments and Packages",
+    "url": "https://docs.python.org/3.12/tutorial/venv.html"
+  }
+]
