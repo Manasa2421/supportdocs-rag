@@ -219,3 +219,13 @@ If quality does not improve, describe the comparison and supported final result 
 - Answer model: https://ollama.com/library/llama3.2:1b
 - Streamlit setup: https://docs.streamlit.io/get-started/installation/command-line
 - Python source documentation: https://docs.python.org/3.12/tutorial/index.html
+## Known limitations
+
+This is a local personal prototype using public Python documentation.
+
+Retrieving the expected document does not guarantee a correct answer.
+In a live check, both configurations incorrectly labeled the Unix/macOS
+virtual-environment activation command as a Windows command.
+
+Evaluation results use a small question set and AI-assisted answer review.
+Users should check the retrieved passages before following generated instructions.
