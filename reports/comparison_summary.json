@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "document_hit_rate_at_5_pct": 100.0,
+    "mean_retrieval_seconds": 0.02892057093558833,
+    "p95_retrieval_seconds": 0.034487499855458736,
+    "mean_answer_seconds": 3.9431252667913212,
+    "p95_answer_seconds": 6.553961083991453,
+    "signature": {
+      "embedding_model": "nomic-embed-text:v1.5",
+      "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "chunking": {
+        "words": 160,
+        "overlap": 0
+      },
+      "implementation": 1
+    },
+    "chat_model": "llama3.2:1b",
+    "chat_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "corpus_hash": "3feebfe957bf9aa55cf05b797f023a0cb6e758f118c5fa4e34641c7790f3265b",
+    "questions_hash": "70a113337a97b903d15358875972fab9d5528a71df840f5ed0e1b523ed447619",
+    "source_file": "eval_baseline_test_20261127T202124_222941Z.json",
+    "source_sha256": "e99863c0c2fd629cba2b98e453d443d948633c53a42ded717febf90ebd51f823",
+    "review_pass_counts": {
+      "fully_supported_yes_no": 5,
+      "answers_question_yes_no": 3,
+      "citation_correct_yes_no": 3
+    }
+  },
+  "candidate": {
+    "document_hit_rate_at_5_pct": 100.0,
+    "mean_retrieval_seconds": 0.03438024583738297,
+    "p95_retrieval_seconds": 0.03611695789732039,
+    "mean_answer_seconds": 3.373618587409146,
+    "p95_answer_seconds": 6.669996540993452,
+    "signature": {
+      "embedding_model": "nomic-embed-text:v1.5",
+      "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "chunking": {
+        "words": 160,
+        "overlap": 40
+      },
+      "implementation": 1
+    },
+    "chat_model": "llama3.2:1b",
+    "chat_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "corpus_hash": "3feebfe957bf9aa55cf05b797f023a0cb6e758f118c5fa4e34641c7790f3265b",
+    "questions_hash": "70a113337a97b903d15358875972fab9d5528a71df840f5ed0e1b523ed447619",
+    "source_file": "eval_candidate_test_20261125T053423_566565Z.json",
+    "source_sha256": "357b67ee055921b0f52c5508f50b720de4c8353e4a94fc4a3b2845016b543c1a",
+    "review_pass_counts": {
+      "fully_supported_yes_no": 9,
+      "answers_question_yes_no": 9,
+      "citation_correct_yes_no": 3
+    }
+  },
+  "review_provenance": "Single AI-assisted review; human validation pending; strict whole-answer rubric",
+  "review_date": "2026-11-28",
+  "question_count": 20,
+  "correctness_gains": [
+    "q07",
+    "q16",
+    "q19",
+    "q23",
+    "q27",
+    "q36",
+    "q39"
+  ],
+  "correctness_losses": [
+    "q03"
+  ],
+  "correctness_change_percentage_points": 30,
+  "grounding_change_percentage_points": 20,
+  "citation_change_percentage_points": 0,
+  "caveats": [
+    "One saved run per configuration on different dates; no demonstrated general speedup or causal guarantee.",
+    "Small AI-drafted question set; document-level hits do not measure answer accuracy.",
+    "Model/corpus/question identities match, but full prompt/code/runtime/hardware identity is not encoded in the reports.",
+    "Test results have now been inspected; use new held-out questions for changes informed by these failures."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "variant": "baseline",
+  "mode": "full",
+  "signature": {
+    "embedding_model": "nomic-embed-text:v1.5",
+    "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "chunking": {
+      "words": 160,
+      "overlap": 0
+    },
+    "implementation": 1
+  },
+  "corpus_hash": "3feebfe957bf9aa55cf05b797f023a0cb6e758f118c5fa4e34641c7790f3265b",
+  "input_documents": 10,
+  "indexed_documents": 10,
+  "chunks": 194,
+  "processed_documents": 10,
+  "unchanged_skipped": 0,
+  "duplicate_documents_skipped": 0,
+  "removed_document_ids": [],
+  "seconds": 8.7058,
+  "timing_scope": "local processing, embedding calls and index write; excludes document download and model digest lookup"
+}

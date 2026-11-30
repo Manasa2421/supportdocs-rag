@@ -1,0 +1,10 @@
+{
+  "before_file": "/Users/manasavarala/Desktop/supportdocs-rag/reports/eval_baseline_dev_20261124T212739_246006Z.json",
+  "after_file": "/Users/manasavarala/Desktop/supportdocs-rag/reports/eval_candidate_dev_20261125T052838_108091Z.json",
+  "split": "dev",
+  "questions": 20,
+  "before_pct": 100.0,
+  "after_pct": 95.0,
+  "change_percentage_points": -5.0,
+  "note": "Only claim improvement if positive. Preserve flat or worse results too."
+}

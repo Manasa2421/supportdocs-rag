@@ -1,0 +1,245 @@
+id,question,answer,fully_supported_yes_no,answers_question_yes_no,citation_correct_yes_no,notes
+q03,How do I exit the interactive Python interpreter?,"According to the excerpts, you can exit the interactive Python interpreter by typing:
+
+1. `quit()`
+2. `exit()`
+
+If you don't see any output, you can also exit the interpreter by typing `Control-P` (or `Control-Z` on Windows) at the primary prompt.",,,,
+q04,How do I run a Python module as a script from the command line?,"You can run a Python module as a script from the command line by using the `python -m module_name [arg1 arg2 ...]` syntax, where `module_name` is the name of the Python module you want to run, and `arg1 arg2 ...` are any additional arguments you want to pass to the module.
+
+For example, if you have a Python module called `math_utils` with a script called `add.py` that contains the following code:
+```python
+def add(a, b):
+    return a + b
+```
+You can run `add.py` from the command line like this:
+```
+python -m math_utils add 2 3
+```
+This will execute the `add` function with arguments `2` and `3`, and print the result to the console.
+
+Alternatively, you can also use the `python -c` command to execute a Python statement as a script. For example:
+```
+python -c ""print('Hello, World!')""
+```
+This will print ""Hello, World!"" to the console.
+
+Note that you can also use the `python -i` command to enter interactive mode after running a script. For example:
+```
+python -i add.py 2 3
+```
+This will start an interactive Python shell, where you can enter commands and see the results of your calculations.",,,,
+q07,How can I write a string over multiple lines?,"You can write a string over multiple lines by using triple quotes (""""""..."""""") or adding a newline character (\n) at the end of the string.",,,,
+q08,What happens if I try to change a character inside a string?,"None of the provided excerpts mention what happens if you try to change a character inside a string. However, based on the context and the information provided in the excerpts, it appears that attempting to change a character inside a string will result in an error or unexpected behavior.",,,,
+q11,When does the else clause of a for loop run?,"The else clause of a for loop runs after the loop finishes its final iteration, regardless of whether a break occurred or not.",,,,
+q12,Why can a mutable default argument cause unexpected results?,"[1] A mutable default argument can cause unexpected results because it can be modified after the function has been defined. In the example, the default value of the variable `L` is a list, which is mutable. When the function `f` is called with `a=1`, the list `L` is created and its contents are appended to. However, when the function is called again with `a=2`, the list `L` has already been modified, and its contents are now `[1, 2]`. This can cause unexpected results if the function is called multiple times with different values of `a`.
+
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2]",,,,
+q15,How do I iterate over dictionary keys and values together?,"[1] Data Structures
+You can iterate over dictionary keys and values together using the items() method. This method returns an iterator that produces tuples containing the key and value from the dictionary. Here's an example:
+
+```python
+>>> knights = {'gallahad': 'the pure', 'robin': 'the brave'}
+>>> for k, v in knights.items():
+...     print(k, v)
+...
+gallahad the pure
+robin the brave
+```
+
+[2] Data Structures
+This will print the keys and values of the dictionary in a single line, separated by spaces. If you want to print them on separate lines, you can use the join() function:
+
+```python
+>>> for k, v in knights.items():
+...     print(k, v)
+...
+gallahad the pure
+robin the brave
+```
+
+[3] Data Structures
+If you want to iterate over the keys and values in a specific order, you can use the sorted() function to sort the dictionary items before iterating over them:
+
+```python
+>>> knights = {'gallahad': 'the pure', 'robin': 'the brave'}
+>>> sorted(knights.items())
+[('gallahad', 'the pure'), ('robin', 'the brave')]
+>>> for k, v in sorted(knights.items()):
+...     print(k, v)
+...
+gallahad the pure
+robin the brave
+```
+
+[4] Input and Output
+This is particularly useful in combination with the built-in function vars(), which returns a dictionary containing all local variables:
+
+```python
+>>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 8637678",,,,
+q16,Why is collections.deque preferable to a list for a queue?,"[1] Data Structures
+The collections.deque is preferable to a list for a queue because it has fast appends and pops from both ends, making it more efficient for this purpose. While appends and pops from the end of a list are fast, doing inserts or pops from the beginning of a list is slow because all of the other elements have to be shifted by one.",,,,
+q19,How can code run only when a module is executed as a script?,"According to the excerpts, code can run only when a module is executed as a script by adding the following code at the end of the module:
+
+```python
+if __name__ == ""__main__"":
+    import sys
+    fib(int(sys.argv[1]))
+```
+
+This code checks if the module is being executed as a script (i.e., `__name__ == ""__main__""`), and if so, imports the `sys` module and calls the `fib` function with the first argument (`sys.argv[1]`).",,,,
+q20,What are relative imports inside packages?,"According to the excerpts, relative imports inside packages are imports that use leading dots (.) to indicate the current and parent packages involved in the relative import. This is similar to how relative imports work in modules, but with a focus on package-level imports.",,,,
+q23,Why should I open a file using a with statement?,"According to the excerpts, you should open a file using a with statement for several reasons:
+
+1. Ensures the file is closed promptly, even if an exception is raised.
+2. Reduces the risk of leaving the file open for an indeterminate amount of time, which can be a problem in larger applications.
+3. Allows for clean-up actions to be performed automatically, such as closing the file or releasing external resources, regardless of whether the operation was successful or failed.
+4. Provides a more concise and readable way to open files, as it eliminates the need to write try-finally blocks or manually close the file.
+
+Overall, using a with statement can help you write more robust and efficient code that is better suited for larger applications and more complex use cases.",,,,
+q24,What does opening a file in w mode do to existing contents?,"Opening a file in 'w' mode (write only) does not affect existing contents. According to the excerpts, when you open a file in 'w' mode, you can only write to the file, and any data written to the file is automatically added to the end. This means that existing contents of the file are not modified or altered in any way.",,,,
+q27,When does the finally clause execute?,"The finally clause executes when the try statement completes, regardless of whether an exception was thrown or not.",,,,
+q28,How do I define a custom exception class?,"You can define a custom exception class by creating a new class that inherits from the built-in `Exception` class. Here's an example:
+```
+class CustomException(Exception):
+    pass
+```
+This defines a new exception class `CustomException` that inherits from `Exception`. You can then use this class to raise custom exceptions in your code.
+
+For example:
+```
+try:
+    # code that might raise an exception
+except CustomException as e:
+    print(f""Caught custom exception: {type(e)}: {e}"")
+```
+Note that you can also define custom exception classes with specific attributes, such as `args` or `kwargs`, to provide more information about the exception.
+
+Alternatively, you can define custom exception classes by creating a new class that inherits from `Exception` and adds additional attributes or methods. For example:
+```
+class CustomException(Exception):
+    def __init__(self, message, code=None, details=None):
+        self.message = message
+        self.code = code
+        self.details = details
+
+    def get_details(self):
+        return self.details
+```
+You can then use this class to raise custom exceptions in your code:
+```
+try:
+    # code that might raise an exception
+except CustomException as e:
+    print(f""Caught custom exception: {e.message}"")
+```
+This allows you to provide additional information about the exception, such as a code or details, when it's raised.",,,,
+q31,How can a subclass override a method?,"[1] Classes
+A subclass can override a method by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.
+
+[2] Classes
+When a subclass overrides a method, it can do so by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.
+
+[3] Classes
+A subclass can override a method by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.
+
+[4] Classes
+A subclass can override a method by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.
+
+[5] Classes
+A subclass can override a method by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.",,,,
+q32,How does yield work in a generator?,"According to the excerpts, yield works in a generator by automatically returning data to the caller when the generator is executed. Here's a step-by-step explanation:
+
+1. When a generator is created, the `__iter__()` method is called, which returns an iterator object.
+2. When the `__next__()` method is called on the iterator object, it checks if there are any remaining values to return.
+3. If there are no remaining values, it raises a `StopIteration` exception, indicating that the generator has finished producing values.
+4. If there are remaining values, the `__next__()` method returns the next value from the generator and decrements the `index` variable.
+5. The `__iter__()` method is called again to resume the iteration from the last yielded value.
+
+In other words, yield allows the generator to remember its state and resume execution from where it left off, making it easy to implement iterators that can produce a sequence of values on demand.",,,,
+q35,What does the glob module do?,[1] The glob module provides a function for making file lists from directory wildcard searches.,,,,
+q36,How can doctest check examples inside documentation strings?,"[1] Brief Tour of the Standard Library
+doctest can check examples inside documentation strings by using the `doctest.testmod()` function. This function automatically validates the embedded tests in a module's docstrings.",,,,
+q39,How do I activate a virtual environment on a Mac?,"According to the excerpts, on a Mac, you can activate a virtual environment by running the following command:
+
+On Unix or MacOS, run: source tutorial-env/bin/activate (This script is written for the bash shell. If you use the csh or fish shells, there are alternate activate.csh and activate.fish scripts you should use instead.)
+
+This will change your shell's prompt to show what virtual environment you're using, and modify the environment so that running Python will get you that particular version and installation of Python.",,,,
+q40,How can I save installed package versions and install them elsewhere?,"[1] Virtual Environments and Packages
+You can save installed package versions and install them elsewhere by using the `pip show` command. This command will display information about a particular package, including its version, metadata, and dependencies.
+
+For example, to save the version of the `requests` package you installed earlier, you can run the following command:
+```
+python -m pip show requests
+```
+This will display the following information:
+```
+Metadata-Version: 2.0
+Name: requests
+Version: 2.7.0
+Summary: Python HTTP for Humans.
+Home-page: http://python-requests.org
+Author: Kenneth Reitz
+Author-email: me@kennethreitz.com
+License: Apache 2.0
+Location: /Users/akuchling/envs/tutorial-env/lib/python3.4/site-packages
+Requires: python -m pip list
+```
+You can then use this information to install the `requests` package on another virtual environment or on your system.
+
+[2] Virtual Environments and Packages
+To install a package on another virtual environment, you can use the `pip install` command followed by the package name and version. For example:
+```
+python -m pip install requests==2.7.0
+```
+This will install the `requests` package with version `2.7.0` on the current virtual environment.
+
+[3] Virtual Environments and Packages
+If you want to install a package on a different virtual environment, you can use the `python -m pip install` command followed by the package name and version. For example:
+```
+python -m pip install requests==2.7.0 -r requirements.txt
+``",,,,

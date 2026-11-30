@@ -1,0 +1,239 @@
+id,question,answer,fully_supported_yes_no,answers_question_yes_no,citation_correct_yes_no,notes,suggested_reference_answer,reviewed_by,human_review_status,source_report
+q03,How do I exit the interactive Python interpreter?,"According to the excerpts, you can exit the interactive Python interpreter by typing:
+
+[1] Typing an end-of-file character (Control-D on Unix, Control-Z on Windows) at the primary prompt causes the interpreter to exit with a zero exit status.
+
+Alternatively, you can exit the interpreter by typing the following command:
+
+[2] command: quit()
+
+This will cause the interpreter to exit.",yes,yes,yes,EOF shortcuts are supported by passage [1]; quit() is supported by [2]. The command text is awkwardly formatted but the instructions are sufficient.,"Use quit(), or send EOF at the primary prompt: Control-D on Unix/macOS or Control-Z on Windows. [1][2]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q04,How do I run a Python module as a script from the command line?,"You can run a Python module as a script from the command line by using the `-m` option followed by the name of the module. For example, if you have a module named `example.py` with the following content:
+```python
+def add(a, b):
+    return a + b
+```
+You can run it as a script by executing the following command:
+```
+python -m example
+```
+This will execute the `add` function and print the result to the console.
+
+Alternatively, you can also use the `python` command with the `--module` option to specify the module name:
+```
+python --module example
+```
+This will also execute the `add` function and print the result to the console.
+
+Note that you can also use the `python` command with the `-i` option to enter interactive mode after running the script, which allows you to enter commands and interact with the script. For example:
+```
+python -i example
+```
+This will start the script in interactive mode, allowing you to enter commands and interact with the script.",no,no,no,Passage [1] supports python -m module. The answer invents --module and says merely defining add() prints its result. Its python -i example also omits the example.py filename. No numbered evidence citations.,Run python -m example to execute the module named example. Function definitions alone do not call the functions. Use python -i example.py if you want an interactive session after running that script. [1],ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q07,How can I write a string over multiple lines?,"[1] Input and Output
+You can write a string over multiple lines by using the `end` parameter of the `print` function. For example:
+```
+print('Hello, world!')
+```
+This will print ""Hello, world!"" on a single line.
+
+[2] Input and Output
+Alternatively, you can use triple quotes `""""""...""""""` or triple quotes `'''...'''""` to write a string over multiple lines. For example:
+```
+print(""Hello, world!"")
+```
+This will also print ""Hello, world!"" on a single line.
+
+[3] Input and Output
+You can also use the `end` parameter of the `print` function to write a string over multiple lines. For example:
+```
+print('Hello, world!', end='')
+```
+This will print ""Hello, world!"" on a single line, followed by a newline character.
+
+[4] Input and Output
+If you want to write a string over multiple lines in a file, you can use the `write` method:
+```
+f.write('Hello, world!\n')
+```
+This will write ""Hello, world!"" to the file followed by a newline character.
+
+[5] Input and Output
+You can also use the `end` parameter of the `print` function to write a string over multiple lines in a file. For example:
+```
+f.write('Hello, world!\n')
+```
+This will write ""Hello, world!"" to the file followed by a newline character.",no,no,no,"Passage [2] supports triple-quoted strings, but examples are single-line strings. end="""" suppresses a trailing newline; the answer claims it adds one. Several citations refer to passages that do not support their claims.","Use triple-quoted string literals to include actual line breaks, for example s = """"""first line
+second line"""""". [2]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q08,What happens if I try to change a character inside a string?,"[1] Input and Output
+If you try to change a character inside a string, you will get an error. This is because strings in Python are immutable, meaning they cannot be changed after they are created. If you try to modify a character inside a string, Python will raise a `TypeError`. For example:
+```
+>>> s = 'hello'
+>>> s[0] = 'x'  # Error: 'str' object does not support item assignment
+```
+Instead, you can create a new string with the modified character:
+```
+>>> s = 'hello'
+>>> s = s[:0] + 'x' + s[1:]  # Create a new string with the modified character
+>>> s
+'xxello'
+```
+[2] An Informal Introduction to Python
+If you try to change a character inside a string, you will get an error. This is because strings in Python are immutable, meaning they cannot be changed after they are created. If you try to modify a character inside a string, Python will raise a `TypeError`. For example:
+```
+>>> s = 'hello'
+>>> s[0] = 'x'  # Error: 'str' object does not support item assignment
+```
+Instead, you can create a new string with the modified character:
+```
+>>> s = 'hello'
+>>> s = s[:0] + 'x' + s[1:]  # Create a new string with the modified character
+>>> s
+'xxello'
+```
+[3] Input and Output
+If you try to change a character inside a string, you will get an error. This is because strings in Python are immutable, meaning they cannot be changed after",no,no,no,"String immutability is the correct core concept, but none of the five retrieved passages explicitly establishes the item-assignment error. The example computes xello, not xxello; output visibly ends mid-sentence. Citations do not support those claims.",Correct concept for a future answer: strings are immutable; item assignment raises TypeError. Construct a new string instead. This run needs the actual immutability passage before citing that claim. Its slice example evaluates to xello.,ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q11,When does the else clause of a for loop run?,"The else clause of a for loop runs after the loop finishes its final iteration, regardless of whether a break occurred or not.",no,no,no,The answer contradicts passage [1]: break skips loop else. It provides no numbered citation.,A for-loop else runs when iteration finishes normally without break; a return or raised exception also skips it. [1],ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q12,Why can a mutable default argument cause unexpected results?,"[1] This is because mutable default arguments are evaluated at the point of function definition in the defining scope, so that i = 5 def f(arg=i): print(arg) i = 6 f() will print 5.
+
+[2] This is because mutable objects are not thread-safe, and the default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes.
+
+[3] Dynamic ordering is necessary because all cases of multiple inheritance exhibit one or more diamond relationships (where at least one of the parent classes can be accessed through multiple paths from the bottommost class). To keep the base classes from being accessed more than once, the dynamic algorithm linearizes the methods.
+
+[4] This is because mutable objects are not thread-safe, and the default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes.
+
+[5] This is because mutable objects are not thread-safe, and the default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes.",no,no,no,Passage [1] supports evaluation once at definition and reuse across calls. The answer substitutes an unsupported thread-safety explanation and unrelated inheritance text. [2]-[5] do not support the attributed claims.,A mutable default is created once and reused. Mutations can therefore persist into later calls that omit that argument. [1],ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q15,How do I iterate over dictionary keys and values together?,"You can iterate over dictionary keys and values together using the items() method. Here's how:
+
+```
+for key, value in dictionary.items():
+    print(key, value)
+```
+
+This will print out the keys and values of the dictionary together, in the order they were inserted.
+
+Alternatively, you can use the get() method to get both the key and value, and then print them out:
+
+```
+for key, value in dictionary.items():
+    print(key, value)
+```
+
+This will print out the keys and values of the dictionary together, with the key and value separated by a space.
+
+Note that the items() method returns an iterator, so you don't need to use the for loop syntax.",no,no,no,"The items() loop is correct and supported by [1], but the get() alternative is incorrect and items() returns a view, not an iterator. No numbered citations.","Use for key, value in dictionary.items(): to iterate over each key/value pair. [1]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q16,Why is collections.deque preferable to a list for a queue?,"The excerpt does not explicitly state why collections.deque is preferable to a list for a queue. However, based on the information provided, it appears that collections.deque is more suitable for a queue because it has faster append and pop operations from both ends, which is essential for a queue data structure.
+
+The excerpt mentions that lists are not efficient for this purpose, and that using a list as a queue would require appends and pops from the end of the list, which would be slow. In contrast, collections.deque is designed to have fast appends and pops from both ends, making it a better choice for a queue data structure.",no,no,no,Passages [1]-[2] explain the reason explicitly. The answer wrongly says operations at the end of a list are slow; removing/inserting at the beginning requires shifting elements. No numbered citations.,deque supports fast appends and pops at both ends. Removing the front item of a list is slow because remaining elements must shift. [1][2],ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q19,How can code run only when a module is executed as a script?,"According to the excerpts, code can run only when a module is executed as a script if it is imported using the `if __name__ == ""__main__"":` statement. This statement checks if the current file is being run directly (i.e., not being imported as a module by another script), and if so, it imports the module and runs the code inside the `if __name__ == ""__main__"":` block.",no,no,no,"Passage [1] supports the __main__ guard, but the answer incorrectly describes the if statement itself as importing the module. No numbered citation.","Put script-only code inside if __name__ == ""__main__"":. The guarded block runs when the module is the main program and is skipped on import. [1]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q20,What are relative imports inside packages?,"According to the excerpts, relative imports inside packages are of the form `from module import name`. These imports use leading dots to indicate the current and parent packages involved in the relative import.",yes,yes,no,"The explanation of the from-import form and leading dots follows passage [1] and sufficiently describes relative imports. The generic syntax would be clearer with a dotted example, but the next sentence supplies that distinction. No numbered citation.","Relative imports use leading dots to refer to the current package and its parents, such as from . import echo or from .. import formats. [1]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q23,Why should I open a file using a with statement?,"According to the excerpts, you should open a file using a with statement for several reasons:
+
+1. Ensures the file is closed promptly and correctly, even if an exception is raised during file operations.
+2. Allows objects like files to be used in a way that ensures they are always cleaned up promptly and correctly.
+3. Prevents leaving files open for an indeterminate amount of time, which can be a problem in larger applications.
+4. Provides a way to handle multiple unrelated exceptions in a single block of code, making it easier to write robust and error-free code.
+
+By using a with statement, you can take advantage of these features to write more reliable and efficient code.",no,no,no,The cleanup explanation is supported by [1]-[2]. The fourth reason incorrectly attributes handling multiple unrelated exceptions to with; it appears to confuse the adjacent section heading with the cleanup section. No numbered citations.,"Use with open(...) as f: so the file closes when the block ends, including when an exception occurs. [1][2]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q24,What does opening a file in w mode do to existing contents?,"[1] When opening a file in 'w' mode, existing contents are erased. This means that any data written to the file is automatically added to the end of the existing contents, effectively overwriting them.
+
+[2] In text mode, the default when reading is to convert platform-specific line endings to just '\n'. When writing in text mode, the default is to convert occurrences of '\n' back to platform-specific line endings. This means that existing contents will not be modified when writing to the file.
+
+[3] When opening a file in 'w' mode, the position of the file object can be changed using the 'seek' method. Existing contents will not be modified when seeking to a different position.
+
+[4] When opening a file in 'w' mode, the file is automatically closed after its suite finishes, even if an exception is raised at some point. This means that existing contents will not be modified when closing the file.
+
+[5] When opening a file in 'w' mode, the end of the file is not automatically reached. The file will be closed when the suite of the file object finishes, even if an exception is raised at some point. This means that existing contents will not be modified when closing the file.",no,no,no,"The first sentence correctly says w erases existing contents, but it then conflates w with append mode and makes contradictory claims about preserving contents. Citations [1]-[5] do not support those conclusions.",Opening an existing file in w mode truncates its contents. Use a for appending instead. [1],ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q27,When does the finally clause execute?,"According to the excerpts, the finally clause executes when the try statement completes, regardless of whether an exception was raised or not. This is stated in point [2] of the Errors and Exceptions section:
+
+""If the finally clause executes a break, continue or return statement, exceptions are not re-raised. If the try statement reaches a break, continue or return statement, the finally clause will execute just prior to the break, continue or return statement’s execution.""
+
+Additionally, the finally clause is executed after the loop finishes its final iteration in a for or while loop, as stated in point [4] of the More Control Flow Tools section:
+
+""In a for loop, the else clause is executed after the loop finishes its final iteration, that is, if no break occurred. In a while loop, it’s executed after the loop’s condition becomes false.""",no,no,no,"The first part is mostly correct, but the second attributes loop-else behavior to finally. Passage [4] is about else, not finally. Overall citation check fails despite a supported quote from [2].","finally runs as the last task before the try statement completes, whether or not an exception occurred, including before a pending return, break or continue takes effect. [2][3]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q28,How do I define a custom exception class?,"You can define a custom exception class by creating a new class that inherits from the built-in `Exception` class. Here's an example:
+```
+class CustomException(Exception):
+    pass
+```
+This defines a new exception class called `CustomException` that inherits from the built-in `Exception` class. You can then use this class to raise custom exceptions in your code.
+
+For example:
+```
+try:
+    # code that might raise a custom exception
+except CustomException as e:
+    print(f""Caught custom exception: {e}"")
+```
+Note that you can also add additional attributes or methods to the custom exception class to provide more information about the exception.
+
+Alternatively, you can define a custom exception class by creating a new class that inherits from the `Exception` class and adds your own attributes and methods. For example:
+```
+class CustomException(Exception):
+    def __init__(self, message, code):
+        self.message = message
+        self.code = code
+
+    def __str__(self):
+        return f""{self.message} ({self.code})""
+```
+This defines a custom exception class called `CustomException` that has two attributes: `message` and `code`. The `__str__` method is used to provide a string representation of the exception.
+
+You can then use this class to raise custom exceptions in your code:
+```
+try:
+    # code that might raise a custom exception
+except CustomException as e:
+    print(f""Caught custom exception: {e}"")
+```
+Note that you can also use the `raise` statement to raise a custom exception, like this:
+```
+raise CustomException(""Custom exception message"", 1)
+```
+This will raise a `CustomException` instance",no,no,no,"The core Exception subclass and added-attributes idea are supported by [5], and the class definitions are useful. However, both try examples have only a comment as their body and cannot parse. Strict whole-answer/code-example checks fail; no numbered citations.","Define class CustomException(Exception): with pass as its body. Raise an instance with raise CustomException(""message""). If illustrating try/except, include a real statement in the try suite. [5]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q31,How can a subclass override a method?,"[1] Classes
+A subclass can override a method by providing a different implementation of the method in its own class. This is done by defining a method with the same name, return type, and parameter list as the method in the base class, but with a different implementation. The subclass can then use this overridden method in its own class, and the method will be called by the base class's method.
+
+[2] Classes
+For example, consider a base class `Animal` with a method `sound()`. A subclass `Dog` can override this method by providing a different implementation, such as `sound() = lambda self: ""Woof!""`. When the `sound()` method is called on an instance of `Dog`, it will be called instead of the original `sound()` method in `Animal`.",no,no,no,"Passage [1] supports overriding a method of the same name. Identical return types/signatures are not required by Python, and sound() = lambda self: ""Woof!"" is invalid syntax. Citation [2] does not establish that example.","Define a method with the same name in the subclass, for example def sound(self): return ""Woof!"" inside class Dog(Animal). [1]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q32,How does yield work in a generator?,"[1] Generators use the yield statement to produce a series of values on demand. When a generator is created, it starts executing the code in the __next__ method. The __next__ method checks if the current index is less than the length of the data. If it is, the method returns the value at the current index. If it's not, the method returns None and the execution continues to the next iteration.
+
+[2] The yield statement is used to produce a series of values. When a generator is created, it starts executing the code in the __next__ method. The __next__ method checks if the current index is less than the length of the data. If it is, the method returns the value at the current index. If it's not, the method returns None and the execution continues to the next iteration.
+
+[3] The yield statement is used to produce a series of values on demand. When a generator is created, it starts executing the code in the __next__ method. The __next__ method checks if the current index is less than the length of the data. If it is, the method returns the value at the current index. If it's not, the method returns None and the execution continues to the next iteration.
+
+[4] The yield statement is used to produce a series of values on demand. When a generator is created, it starts executing the code in the __next__ method. The __next__ method checks if the current index is less than the length of the data. If it is, the method returns the value at the current index. If it's not, the method returns None and the execution continues to the next iteration.
+
+[5] The yield statement is",no,no,no,"The answer confuses a class-based iterator with a generator and says exhaustion returns None. Passages [1]-[2] describe suspension/resumption, saved state and StopIteration. Other cited passages are unrelated; the answer ends mid-sentence.",yield produces a value and suspends execution while preserving state. The next next() call resumes after that yield; exhaustion raises StopIteration. [1][2],ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q35,What does the glob module do?,The glob module provides a function for making file lists from directory wildcard searches.,yes,yes,no,The concise description is supported by passage [1] and answers the question. It omits a numbered source citation.,"glob finds pathnames matching wildcard patterns, such as glob.glob(""*.py""). [1]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q36,How can doctest check examples inside documentation strings?,"[1] Test construction is as simple as cutting-and-pasting a typical call along with its results into the docstring.
+
+This implies that doctest can check examples inside documentation strings by directly inserting the examples into the docstring.",yes,no,yes,"The quoted preparation step and citation [1] are supported. The answer omits the essential execution/output-comparison step; merely inserting examples does not run doctest. Rated grounded but insufficient, not a factual contradiction.","Put interactive examples and expected output in docstrings, then run doctest.testmod() to execute and check them against the documented output. [1]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q39,How do I activate a virtual environment on a Mac?,"[2] Virtual Environments and Packages
+12.2. Creating Virtual Environments The module used to create and manage virtual environments is called venv. venv will install the Python version from which the command was run (as reported by the --version option). For instance, executing the command with python3.12 will install version 3.12. To create a virtual environment, decide upon a directory where you want to place it, and run the venv module as a script with the directory path: python -m venv tutorial-env This will create the tutorial-env directory if it doesn’t exist, and also create directories inside it containing a copy of the Python interpreter and various supporting files. A common directory location for a virtual environment is .venv. This name keeps the directory
+
+[3] Virtual Environments and Packages
+12.1. Introduction Python applications will often use packages and modules that don’t come as part of the standard library. Applications will sometimes need a specific version of a library, because the application may require that a particular bug has been fixed or the application may be written using an obsolete version of the library’s interface. This means it may not be possible for one Python installation to meet the requirements of every application. If application A needs version 1.0 of a particular module but application B needs version 2.0, then the requirements are in conflict and installing either version 1.0 or 2.0 will leave one application unable to run. The solution for this problem is to create a virtual environment, a self-contained directory tree that contains a Python installation for a particular version of Python, plus a number of additional packages. Different applications can then use different virtual environments. To resolve the earlier",yes,no,yes,"The text is supported by its cited passages [2]-[3], but it describes creation/background and omits the requested activation command present in [1]. It visibly ends mid-sentence. Supported irrelevant text is not a successful answer.","On macOS, activate the environment with source tutorial-env/bin/activate, substituting your environment directory name. [1]",ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json
+q40,How can I save installed package versions and install them elsewhere?,"[2] Virtual Environments and Packages
+You can save installed package versions and install them elsewhere by creating a requirements.txt file. This file lists all the packages installed in the virtual environment, along with their versions. You can then commit this file to version control and use it to install the packages in other environments.
+
+[4] Modules
+For example, you can create a requirements.txt file with the following content:
+```
+novas==3.1.1.3
+numpy==1.9.2
+requests==2.7.0
+```
+This file lists the installed packages and their versions. You can then commit this file to your version control system and use it to install the packages in other environments.
+
+[5] Virtual Environments and Packages
+You can also use the `pip freeze` command to generate a requirements.txt file. This command lists all the packages installed in the virtual environment, along with their versions. You can then use this file to install the packages in other environments.
+
+[3] Virtual Environments and Packages
+You can also upgrade a package to the latest version by running `python -m pip install --upgrade <package_name>`. This command upgrades the package to the latest version, without removing the existing package.
+
+[4] Modules
+You can uninstall a package by running `python -m pip uninstall <package_name>`. This command removes the package from the virtual environment.
+
+[5] Virtual Environments and Packages
+You can also use the `pip show` command to display information about a package, including its version. This command can be used to verify that a package is installed correctly and to check for any conflicts with other packages.",no,no,no,"Passage [5] supports freeze and install -r, but the answer omits the install command and wrongly says upgrade does not remove the existing package; [3] shows uninstalling the older version. Citations [2], [4] and the final [5] do not support their associated claims.",Save versions with python -m pip freeze > requirements.txt; install them in another environment with python -m pip install -r requirements.txt. [5],ChatGPT AI-assisted evidence review; 2026-11-28,pending,eval_baseline_test_20261127T202124_222941Z.json

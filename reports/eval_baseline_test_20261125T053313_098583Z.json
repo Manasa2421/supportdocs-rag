@@ -1,0 +1,1166 @@
+{
+  "variant": "baseline",
+  "split": "test",
+  "corpus_hash": "3feebfe957bf9aa55cf05b797f023a0cb6e758f118c5fa4e34641c7790f3265b",
+  "questions_hash": "70a113337a97b903d15358875972fab9d5528a71df840f5ed0e1b523ed447619",
+  "signature": {
+    "embedding_model": "nomic-embed-text:v1.5",
+    "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "chunking": {
+      "words": 160,
+      "overlap": 0
+    },
+    "implementation": 1
+  },
+  "chat_model": "llama3.2:1b",
+  "chat_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+  "question_count": 20,
+  "document_hit_rate_at_5_pct": 100.0,
+  "mean_retrieval_seconds": 0.0287557041621767,
+  "p95_retrieval_seconds": 0.033436124911531806,
+  "metric_note": "Document-level hit among top 5 CHUNKS; not passage relevance or answer correctness. Small AI-drafted dataset with AI-assisted source review; see per-row reviewed_by. Not independently human validated.",
+  "results": [
+    {
+      "id": "q03",
+      "split": "test",
+      "question": "How do I exit the interactive Python interpreter?",
+      "expected_doc_ids": "interpreter",
+      "section_hint": "Invoking the Interpreter",
+      "verified": "yes",
+      "evidence_note": "2.1 Invoking the Interpreter: quit() exits; EOF shortcuts are Control-D on Unix and Control-Z on Windows.",
+      "source_url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.025277542183175683,
+      "answer_seconds": 2.0878375000320375,
+      "answer": "According to the excerpts, you can exit the interactive Python interpreter by typing:\n\n[1] Typing an end-of-file character (Control-D on Unix, Control-Z on Windows) at the primary prompt causes the interpreter to exit with a zero exit status.\n\nAlternatively, you can exit the interpreter by typing the following command:\n\n[2] command: quit()\n\nThis will cause the interpreter to exit.",
+      "top_5_chunks": [
+        {
+          "doc_id": "interpreter",
+          "chunk_id": "0",
+          "title": "Using the Python Interpreter",
+          "url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+          "text": "2. Using the Python Interpreter 2.1. Invoking the Interpreter The Python interpreter is usually installed as /usr/local/bin/python3.12 on those machines where it is available; putting /usr/local/bin in your Unix shell\u2019s search path makes it possible to start it by typing the command: python3.12 to the shell. [1] Since the choice of the directory where the interpreter lives is an installation option, other places are possible; check with your local Python guru or system administrator. (E.g., /usr/local/python is a popular alternative location.) On Windows machines where you have installed Python from the Microsoft Store, the python3.12 command will be available. If you have the py.exe launcher installed, you can use the py command. See Excursus: Setting environment variables for other ways to launch Python. Typing an end-of-file character (Control-D on Unix, Control-Z on Windows) at the primary prompt causes the interpreter to exit with a zero exit status. If that doesn\u2019t work, you can exit the interpreter by typing the following",
+          "score": 0.765973194254219
+        },
+        {
+          "doc_id": "interpreter",
+          "chunk_id": "1",
+          "title": "Using the Python Interpreter",
+          "url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+          "text": "command: quit(). The interpreter\u2019s line-editing features include interactive editing, history substitution and code completion on systems that support the GNU Readline library. Perhaps the quickest check to see whether command line editing is supported is typing Control-P to the first Python prompt you get. If it beeps, you have command line editing; see Appendix Interactive Input Editing and History Substitution for an introduction to the keys. If nothing appears to happen, or if ^P is echoed, command line editing isn\u2019t available; you\u2019ll only be able to use backspace to remove characters from the current line. The interpreter operates somewhat like the Unix shell: when called with standard input connected to a tty device, it reads and executes commands interactively; when called with a file name argument or with a file as standard input, it reads and executes a script from that file. A second way of starting the interpreter is python -c command [arg] ..., which executes the statement(s) in",
+          "score": 0.7620275373782671
+        },
+        {
+          "doc_id": "interpreter",
+          "chunk_id": "3",
+          "title": "Using the Python Interpreter",
+          "url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+          "text": "at least one; when no script and no arguments are given, sys.argv[0] is an empty string. When the script name is given as '-' (meaning standard input), sys.argv[0] is set to '-'. When -c command is used, sys.argv[0] is set to '-c'. When -m module is used, sys.argv[0] is set to the full name of the located module. Options found after -c command or -m module are not consumed by the Python interpreter\u2019s option processing but left in sys.argv for the command or module to handle. 2.1.2. Interactive Mode When commands are read from a tty, the interpreter is said to be in interactive mode. In this mode it prompts for the next command with the primary prompt, usually three greater-than signs (>>>); for continuation lines it prompts with the secondary prompt, by default three dots (...). The interpreter prints a welcome message stating its version number and a copyright notice before printing the first prompt: $ python3.12 Python 3.12",
+          "score": 0.7128476234310723
+        },
+        {
+          "doc_id": "interpreter",
+          "chunk_id": "2",
+          "title": "Using the Python Interpreter",
+          "url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+          "text": "command, analogous to the shell\u2019s -c option. Since Python statements often contain spaces or other characters that are special to the shell, it is usually advised to quote command in its entirety. Some Python modules are also useful as scripts. These can be invoked using python -m module [arg] ..., which executes the source file for module as if you had spelled out its full name on the command line. When a script file is used, it is sometimes useful to be able to run the script and enter interactive mode afterwards. This can be done by passing -i before the script. All command line options are described in Command line and environment. 2.1.1. Argument Passing When known to the interpreter, the script name and additional arguments thereafter are turned into a list of strings and assigned to the argv variable in the sys module. You can access this list by executing import sys. The length of the list is",
+          "score": 0.6727132945357207
+        },
+        {
+          "doc_id": "introduction",
+          "chunk_id": "0",
+          "title": "An Informal Introduction to Python",
+          "url": "https://docs.python.org/3.12/tutorial/introduction.html",
+          "text": "3. An Informal Introduction to Python In the following examples, input and output are distinguished by the presence or absence of prompts (>>> and \u2026): to repeat the example, you must type everything after the prompt, when the prompt appears; lines that do not begin with a prompt are output from the interpreter. Note that a secondary prompt on a line by itself in an example means you must type a blank line; this is used to end a multi-line command. You can toggle the display of prompts and output by clicking on >>> in the upper-right corner of an example box. If you hide the prompts and output for an example, then you can easily copy and paste the input lines into your interpreter. Many of the examples in this manual, even those entered at the interactive prompt, include comments. Comments in Python start with the hash character, #, and extend to the end of the physical line. A",
+          "score": 0.6706238186043246
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "split": "test",
+      "question": "How do I run a Python module as a script from the command line?",
+      "expected_doc_ids": "interpreter",
+      "section_hint": "Invoking the Interpreter",
+      "verified": "yes",
+      "evidence_note": "2.1 Invoking the Interpreter: python -m module executes a module as a script.",
+      "source_url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.018129041185602546,
+      "answer_seconds": 4.619285375112668,
+      "answer": "You can run a Python module as a script from the command line by using the `-m` option followed by the name of the module. For example, if you have a module named `example.py` with the following content:\n```python\ndef add(a, b):\n    return a + b\n```\nYou can run it as a script by executing the following command:\n```\npython -m example\n```\nThis will execute the `add` function and print the result to the console.\n\nAlternatively, you can also use the `python` command with the `--module` option to specify the module name:\n```\npython --module example\n```\nThis will also execute the `add` function and print the result to the console.\n\nNote that you can also use the `python` command with the `-i` option to enter interactive mode after running the script, which allows you to enter commands and interact with the script. For example:\n```\npython -i example\n```\nThis will start the script in interactive mode, allowing you to enter commands and interact with the script.",
+      "top_5_chunks": [
+        {
+          "doc_id": "interpreter",
+          "chunk_id": "2",
+          "title": "Using the Python Interpreter",
+          "url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+          "text": "command, analogous to the shell\u2019s -c option. Since Python statements often contain spaces or other characters that are special to the shell, it is usually advised to quote command in its entirety. Some Python modules are also useful as scripts. These can be invoked using python -m module [arg] ..., which executes the source file for module as if you had spelled out its full name on the command line. When a script file is used, it is sometimes useful to be able to run the script and enter interactive mode afterwards. This can be done by passing -i before the script. All command line options are described in Command line and environment. 2.1.1. Argument Passing When known to the interpreter, the script name and additional arguments thereafter are turned into a list of strings and assigned to the argv variable in the sys module. You can access this list by executing import sys. The length of the list is",
+          "score": 0.761074088090899
+        },
+        {
+          "doc_id": "interpreter",
+          "chunk_id": "0",
+          "title": "Using the Python Interpreter",
+          "url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+          "text": "2. Using the Python Interpreter 2.1. Invoking the Interpreter The Python interpreter is usually installed as /usr/local/bin/python3.12 on those machines where it is available; putting /usr/local/bin in your Unix shell\u2019s search path makes it possible to start it by typing the command: python3.12 to the shell. [1] Since the choice of the directory where the interpreter lives is an installation option, other places are possible; check with your local Python guru or system administrator. (E.g., /usr/local/python is a popular alternative location.) On Windows machines where you have installed Python from the Microsoft Store, the python3.12 command will be available. If you have the py.exe launcher installed, you can use the py command. See Excursus: Setting environment variables for other ways to launch Python. Typing an end-of-file character (Control-D on Unix, Control-Z on Windows) at the primary prompt causes the interpreter to exit with a zero exit status. If that doesn\u2019t work, you can exit the interpreter by typing the following",
+          "score": 0.7192086877492756
+        },
+        {
+          "doc_id": "stdlib",
+          "chunk_id": "1",
+          "title": "Brief Tour of the Standard Library",
+          "url": "https://docs.python.org/3.12/tutorial/stdlib.html",
+          "text": "The glob module provides a function for making file lists from directory wildcard searches: >>> import glob >>> glob.glob('*.py') ['primes.py', 'random.py', 'quote.py'] 10.3. Command Line Arguments Common utility scripts often need to process command line arguments. These arguments are stored in the sys module\u2019s argv attribute as a list. For instance, let\u2019s take the following demo.py file: # File demo.py import sys print(sys.argv) Here is the output from running python demo.py one two three at the command line: ['demo.py', 'one', 'two', 'three'] The argparse module provides a more sophisticated mechanism to process command line arguments. The following script extracts one or more filenames and an optional number of lines to be displayed: import argparse parser = argparse.ArgumentParser( prog='top', description='Show top lines from each file') parser.add_argument('filenames', nargs='+') parser.add_argument('-l', '--lines', type=int, default=10) args = parser.parse_args() print(args) When run at the command line with python top.py --lines=5 alpha.txt beta.txt, the script sets args.lines to 5 and args.filenames to ['alpha.txt', 'beta.txt']. 10.4. Error Output",
+          "score": 0.713709725499094
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "0",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "6. Modules If you quit from the Python interpreter and enter it again, the definitions you have made (functions and variables) are lost. Therefore, if you want to write a somewhat longer program, you are better off using a text editor to prepare the input for the interpreter and running it with that file as input instead. This is known as creating a script. As your program gets longer, you may want to split it into several files for easier maintenance. You may also want to use a handy function that you\u2019ve written in several programs without copying its definition into each program. To support this, Python has a way to put definitions in a file and use them in a script or in an interactive instance of the interpreter. Such a file is called a module; definitions from a module can be imported into other modules or into the main module (the collection of variables that you have access",
+          "score": 0.7016409465028343
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "6",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "the __name__ set to \"__main__\". That means that by adding this code at the end of your module: if __name__ == \"__main__\": import sys fib(int(sys.argv[1])) you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the \u201cmain\u201d file: $ python fibo.py 50 0 1 1 2 3 5 8 13 21 34 If the module is imported, the code is not run: >>> import fibo >>> This is often used either to provide a convenient user interface to a module, or for testing purposes (running the module as a script executes a test suite). 6.1.2. The Module Search Path When a module named spam is imported, the interpreter first searches for a built-in module with that name. These module names are listed in sys.builtin_module_names. If not found, it then searches for a file named spam.py in a list of",
+          "score": 0.6972243988761274
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "split": "test",
+      "question": "How can I write a string over multiple lines?",
+      "expected_doc_ids": "introduction",
+      "section_hint": "Text",
+      "verified": "yes",
+      "evidence_note": "3.1.2 Text: triple-quoted string literals can span multiple lines.",
+      "source_url": "https://docs.python.org/3.12/tutorial/introduction.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.03148358315229416,
+      "answer_seconds": 5.9187312501017,
+      "answer": "[1] Input and Output\nYou can write a string over multiple lines by using the `end` parameter of the `print` function. For example:\n```\nprint('Hello, world!')\n```\nThis will print \"Hello, world!\" on a single line.\n\n[2] Input and Output\nAlternatively, you can use triple quotes `\"\"\"...\"\"\"` or triple quotes `'''...'''\"` to write a string over multiple lines. For example:\n```\nprint(\"Hello, world!\")\n```\nThis will also print \"Hello, world!\" on a single line.\n\n[3] Input and Output\nYou can also use the `end` parameter of the `print` function to write a string over multiple lines. For example:\n```\nprint('Hello, world!', end='')\n```\nThis will print \"Hello, world!\" on a single line, followed by a newline character.\n\n[4] Input and Output\nIf you want to write a string over multiple lines in a file, you can use the `write` method:\n```\nf.write('Hello, world!\\n')\n```\nThis will write \"Hello, world!\" to the file followed by a newline character.\n\n[5] Input and Output\nYou can also use the `end` parameter of the `print` function to write a string over multiple lines in a file. For example:\n```\nf.write('Hello, world!\\n')\n```\nThis will write \"Hello, world!\" to the file followed by a newline character.",
+      "top_5_chunks": [
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "14",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "reading lines from a file, you can loop over the file object. This is memory efficient, fast, and leads to simple code: >>> for line in f: ... print(line, end='') ... This is the first line of the file. Second line of the file If you want to read all the lines of a file in a list you can also use list(f) or f.readlines(). f.write(string) writes the contents of string to the file, returning the number of characters written. >>> f.write('This is a test\\n') 15 Other types of objects need to be converted \u2013 either to a string (in text mode) or a bytes object (in binary mode) \u2013 before writing them: >>> value = ('the answer', 42) >>> s = str(value) # convert the tuple to string >>> f.write(s) 18 f.tell() returns an integer giving the file object\u2019s current position in the file represented as number of bytes from the beginning of the file when in binary mode",
+          "score": 0.7059242815666893
+        },
+        {
+          "doc_id": "introduction",
+          "chunk_id": "6",
+          "title": "An Informal Introduction to Python",
+          "url": "https://docs.python.org/3.12/tutorial/introduction.html",
+          "text": "interpreted, so \\n produces new line First line. Second line. If you don\u2019t want characters prefaced by \\ to be interpreted as special characters, you can use raw strings by adding an r before the first quote: >>> print('C:\\some\\name') # here \\n means newline! C:\\some ame >>> print(r'C:\\some\\name') # note the r before the quote C:\\some\\name There is one subtle aspect to raw strings: a raw string may not end in an odd number of \\ characters; see the FAQ entry for more information and workarounds. String literals can span multiple lines. One way is using triple-quotes: \"\"\"...\"\"\" or '''...'''. End-of-line characters are automatically included in the string, but it\u2019s possible to prevent this by adding a \\ at the end of the line. In the following example, the initial newline is not included: >>> print(\"\"\"\\ ... Usage: thingy [OPTIONS] ... -h Display this usage message ... -H hostname Hostname to connect to ... \"\"\") Usage: thingy [OPTIONS] -h Display",
+          "score": 0.6714656836000527
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "31",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "(except if the name happens to be a verb describing a function\u2019s operation). This line should begin with a capital letter and end with a period. If there are more lines in the documentation string, the second line should be blank, visually separating the summary from the rest of the description. The following lines should be one or more paragraphs describing the object\u2019s calling conventions, its side effects, etc. The Python parser does not strip indentation from multi-line string literals in Python, so tools that process documentation have to strip indentation if desired. This is done using the following convention. The first non-blank line after the first line of the string determines the amount of indentation for the entire documentation string. (We can\u2019t use the first line since it is generally adjacent to the string\u2019s opening quotes so its indentation is not apparent in the string literal.) Whitespace \u201cequivalent\u201d to this indentation is then stripped from the start of all",
+          "score": 0.6570311350829534
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "8",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "'end' on previous line ... print(repr(x*x*x).rjust(4)) ... 1 1 1 2 4 8 3 9 27 4 16 64 5 25 125 6 36 216 7 49 343 8 64 512 9 81 729 10 100 1000 (Note that the one space between each column was added by the way print() works: it always adds spaces between its arguments.) The str.rjust() method of string objects right-justifies a string in a field of a given width by padding it with spaces on the left. There are similar methods str.ljust() and str.center(). These methods do not write anything, they just return a new string. If the input string is too long, they don\u2019t truncate it, but return it unchanged; this will mess up your column lay-out but that\u2019s usually better than the alternative, which would be lying about a value. (If you really want truncation you can always add a slice operation, as in x.ljust(n)[:n].) There is another method, str.zfill(), which pads",
+          "score": 0.6364080725827063
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "9",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "a numeric string on the left with zeros. It understands about plus and minus signs: >>> '12'.zfill(5) '00012' >>> '-3.14'.zfill(7) '-003.14' >>> '3.14159265359'.zfill(5) '3.14159265359' 7.1.4. Old string formatting The % operator (modulo) can also be used for string formatting. Given format % values (where format is a string), % conversion specifications in format are replaced with zero or more elements of values. This operation is commonly known as string interpolation. For example: >>> import math >>> print('The value of pi is approximately %5.3f.' % math.pi) The value of pi is approximately 3.142. More information can be found in the printf-style String Formatting section. 7.2. Reading and Writing Files open() returns a file object, and is most commonly used with two positional arguments and one keyword argument: open(filename, mode, encoding=None) >>> f = open('workfile', 'w', encoding=\"utf-8\") The first argument is a string containing the filename. The second argument is another string containing a few characters describing the way in which the",
+          "score": 0.6345367145373929
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "split": "test",
+      "question": "What happens if I try to change a character inside a string?",
+      "expected_doc_ids": "introduction",
+      "section_hint": "Text",
+      "verified": "yes",
+      "evidence_note": "3.1.2 Text: strings are immutable and indexed character assignment raises TypeError.",
+      "source_url": "https://docs.python.org/3.12/tutorial/introduction.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.031035250052809715,
+      "answer_seconds": 7.04267687513493,
+      "answer": "[1] Input and Output\nIf you try to change a character inside a string, you will get an error. This is because strings in Python are immutable, meaning they cannot be changed after they are created. If you try to modify a character inside a string, Python will raise a `TypeError`. For example:\n```\n>>> s = 'hello'\n>>> s[0] = 'x'  # Error: 'str' object does not support item assignment\n```\nInstead, you can create a new string with the modified character:\n```\n>>> s = 'hello'\n>>> s = s[:0] + 'x' + s[1:]  # Create a new string with the modified character\n>>> s\n'xxello'\n```\n[2] An Informal Introduction to Python\nIf you try to change a character inside a string, you will get an error. This is because strings in Python are immutable, meaning they cannot be changed after they are created. If you try to modify a character inside a string, Python will raise a `TypeError`. For example:\n```\n>>> s = 'hello'\n>>> s[0] = 'x'  # Error: 'str' object does not support item assignment\n```\nInstead, you can create a new string with the modified character:\n```\n>>> s = 'hello'\n>>> s = s[:0] + 'x' + s[1:]  # Create a new string with the modified character\n>>> s\n'xxello'\n```\n[3] Input and Output\nIf you try to change a character inside a string, you will get an error. This is because strings in Python are immutable, meaning they cannot be changed after",
+      "top_5_chunks": [
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "9",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "a numeric string on the left with zeros. It understands about plus and minus signs: >>> '12'.zfill(5) '00012' >>> '-3.14'.zfill(7) '-003.14' >>> '3.14159265359'.zfill(5) '3.14159265359' 7.1.4. Old string formatting The % operator (modulo) can also be used for string formatting. Given format % values (where format is a string), % conversion specifications in format are replaced with zero or more elements of values. This operation is commonly known as string interpolation. For example: >>> import math >>> print('The value of pi is approximately %5.3f.' % math.pi) The value of pi is approximately 3.142. More information can be found in the printf-style String Formatting section. 7.2. Reading and Writing Files open() returns a file object, and is most commonly used with two positional arguments and one keyword argument: open(filename, mode, encoding=None) >>> f = open('workfile', 'w', encoding=\"utf-8\") The first argument is a string containing the filename. The second argument is another string containing a few characters describing the way in which the",
+          "score": 0.6743699226719162
+        },
+        {
+          "doc_id": "introduction",
+          "chunk_id": "6",
+          "title": "An Informal Introduction to Python",
+          "url": "https://docs.python.org/3.12/tutorial/introduction.html",
+          "text": "interpreted, so \\n produces new line First line. Second line. If you don\u2019t want characters prefaced by \\ to be interpreted as special characters, you can use raw strings by adding an r before the first quote: >>> print('C:\\some\\name') # here \\n means newline! C:\\some ame >>> print(r'C:\\some\\name') # note the r before the quote C:\\some\\name There is one subtle aspect to raw strings: a raw string may not end in an odd number of \\ characters; see the FAQ entry for more information and workarounds. String literals can span multiple lines. One way is using triple-quotes: \"\"\"...\"\"\" or '''...'''. End-of-line characters are automatically included in the string, but it\u2019s possible to prevent this by adding a \\ at the end of the line. In the following example, the initial newline is not included: >>> print(\"\"\"\\ ... Usage: thingy [OPTIONS] ... -h Display this usage message ... -H hostname Hostname to connect to ... \"\"\") Usage: thingy [OPTIONS] -h Display",
+          "score": 0.6652689827004675
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "1",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "'Referendum' >>> f'Results of the {year} {event}' 'Results of the 2016 Referendum' The str.format() method of strings requires more manual effort. You\u2019ll still use { and } to mark where a variable will be substituted and can provide detailed formatting directives, but you\u2019ll also need to provide the information to be formatted. In the following code block there are two examples of how to format variables: >>> yes_votes = 42_572_654 >>> total_votes = 85_705_149 >>> percentage = yes_votes / total_votes >>> '{:-9} YES votes {:2.2%}'.format(yes_votes, percentage) ' 42572654 YES votes 49.67%' Notice how the yes_votes are padded with spaces and a negative sign only for negative numbers. The example also prints percentage multiplied by 100, with 2 decimal places and followed by a percent sign (see Format Specification Mini-Language for details). Finally, you can do all the string handling yourself by using string slicing and concatenation operations to create any layout you can imagine. The string type has some methods",
+          "score": 0.6599343927601606
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "8",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "'end' on previous line ... print(repr(x*x*x).rjust(4)) ... 1 1 1 2 4 8 3 9 27 4 16 64 5 25 125 6 36 216 7 49 343 8 64 512 9 81 729 10 100 1000 (Note that the one space between each column was added by the way print() works: it always adds spaces between its arguments.) The str.rjust() method of string objects right-justifies a string in a field of a given width by padding it with spaces on the left. There are similar methods str.ljust() and str.center(). These methods do not write anything, they just return a new string. If the input string is too long, they don\u2019t truncate it, but return it unchanged; this will mess up your column lay-out but that\u2019s usually better than the alternative, which would be lying about a value. (If you really want truncation you can always add a slice operation, as in x.ljust(n)[:n].) There is another method, str.zfill(), which pads",
+          "score": 0.6598877236404924
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "15",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "and an opaque number when in text mode. To change the file object\u2019s position, use f.seek(offset, whence). The position is computed from adding offset to a reference point; the reference point is selected by the whence argument. A whence value of 0 measures from the beginning of the file, 1 uses the current file position, and 2 uses the end of the file as the reference point. whence can be omitted and defaults to 0, using the beginning of the file as the reference point. >>> f = open('workfile', 'rb+') >>> f.write(b'0123456789abcdef') 16 >>> f.seek(5) # Go to the 6th byte in the file 5 >>> f.read(1) b'5' >>> f.seek(-3, 2) # Go to the 3rd byte before the end 13 >>> f.read(1) b'd' In text files (those opened without a b in the mode string), only seeks relative to the beginning of the file are allowed (the exception being seeking to the very file end with seek(0, 2)) and",
+          "score": 0.6596251172738757
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "split": "test",
+      "question": "When does the else clause of a for loop run?",
+      "expected_doc_ids": "controlflow",
+      "section_hint": "else Clauses on Loops",
+      "verified": "yes",
+      "evidence_note": "4.5 else Clauses on Loops: for-else runs after normal exhaustion without break; return and exceptions also skip it.",
+      "source_url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.03551050019450486,
+      "answer_seconds": 1.2779484170023352,
+      "answer": "The else clause of a for loop runs after the loop finishes its final iteration, regardless of whether a break occurred or not.",
+      "top_5_chunks": [
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "5",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "odd number 3 Found an even number 4 Found an odd number 5 Found an even number 6 Found an odd number 7 Found an even number 8 Found an odd number 9 4.5. else Clauses on Loops In a for or while loop the break statement may be paired with an else clause. If the loop finishes without executing the break, the else clause executes. In a for loop, the else clause is executed after the loop finishes its final iteration, that is, if no break occurred. In a while loop, it\u2019s executed after the loop\u2019s condition becomes false. In either kind of loop, the else clause is not executed if the loop was terminated by a break. Of course, other ways of ending the loop early, such as a return or a raised exception, will also skip execution of the else clause. This is exemplified in the following for loop, which searches for prime numbers: >>> for n",
+          "score": 0.8350714464489708
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "6",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "in range(2, 10): ... for x in range(2, n): ... if n % x == 0: ... print(n, 'equals', x, '*', n//x) ... break ... else: ... # loop fell through without finding a factor ... print(n, 'is a prime number') ... 2 is a prime number 3 is a prime number 4 equals 2 * 2 5 is a prime number 6 equals 2 * 3 7 is a prime number 8 equals 2 * 4 9 equals 3 * 3 (Yes, this is the correct code. Look closely: the else clause belongs to the for loop, not the if statement.) One way to think of the else clause is to imagine it paired with the if inside the loop. As the loop executes, it will run a sequence like if/if/if/else. The if is inside the loop, encountered a number of times. If the condition is ever true, a break will happen. If the condition is never true, the",
+          "score": 0.7668632733782701
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "7",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "else clause outside the loop will execute. When used with a loop, the else clause has more in common with the else clause of a try statement than it does with that of if statements: a try statement\u2019s else clause runs when no exception occurs, and a loop\u2019s else clause runs when no break occurs. For more on the try statement and exceptions, see Handling Exceptions. 4.6. pass Statements The pass statement does nothing. It can be used when a statement is required syntactically but the program requires no action. For example: >>> while True: ... pass # Busy-wait for keyboard interrupt (Ctrl+C) ... This is commonly used for creating minimal classes: >>> class MyEmptyClass: ... pass ... Another place pass can be used is as a place-holder for a function or conditional body when you are working on new code, allowing you to keep thinking at a more abstract level. The pass is silently ignored: >>> def initlog(*args): ...",
+          "score": 0.7657443529294417
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "12",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "may be handled by an except clause. If the exception is not handled by an except clause, the exception is re-raised after the finally clause has been executed. An exception could occur during execution of an except or else clause. Again, the exception is re-raised after the finally clause has been executed. If the finally clause executes a break, continue or return statement, exceptions are not re-raised. If the try statement reaches a break, continue or return statement, the finally clause will execute just prior to the break, continue or return statement\u2019s execution. If a finally clause includes a return statement, the returned value will be the one from the finally clause\u2019s return statement, not the value from the try clause\u2019s return statement. For example: >>> def bool_return(): ... try: ... return True ... finally: ... return False ... >>> bool_return() False A more complicated example: >>> def divide(x, y): ... try: ... result = x / y ... except",
+          "score": 0.6993967347425615
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "13",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "ZeroDivisionError: ... print(\"division by zero!\") ... else: ... print(\"result is\", result) ... finally: ... print(\"executing finally clause\") ... >>> divide(2, 1) result is 2.0 executing finally clause >>> divide(2, 0) division by zero! executing finally clause >>> divide(\"2\", \"1\") executing finally clause Traceback (most recent call last): File \"<stdin>\", line 1, in <module> File \"<stdin>\", line 3, in divide TypeError: unsupported operand type(s) for /: 'str' and 'str' As you can see, the finally clause is executed in any event. The TypeError raised by dividing two strings is not handled by the except clause and therefore re-raised after the finally clause has been executed. In real world applications, the finally clause is useful for releasing external resources (such as files or network connections), regardless of whether the use of the resource was successful. 8.8. Predefined Clean-up Actions Some objects define standard clean-up actions to be undertaken when the object is no longer needed, regardless of whether or not the operation",
+          "score": 0.698469865439164
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "split": "test",
+      "question": "Why can a mutable default argument cause unexpected results?",
+      "expected_doc_ids": "controlflow",
+      "section_hint": "Default Argument Values",
+      "verified": "yes",
+      "evidence_note": "4.9.1 Default Argument Values: defaults are evaluated once; mutations can persist across calls.",
+      "source_url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.02693691593594849,
+      "answer_seconds": 5.176203458104283,
+      "answer": "[1] This is because mutable default arguments are evaluated at the point of function definition in the defining scope, so that i = 5 def f(arg=i): print(arg) i = 6 f() will print 5.\n\n[2] This is because mutable objects are not thread-safe, and the default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes.\n\n[3] Dynamic ordering is necessary because all cases of multiple inheritance exhibit one or more diamond relationships (where at least one of the parent classes can be accessed through multiple paths from the bottommost class). To keep the base classes from being accessed more than once, the dynamic algorithm linearizes the methods.\n\n[4] This is because mutable objects are not thread-safe, and the default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes.\n\n[5] This is because mutable objects are not thread-safe, and the default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes.",
+      "top_5_chunks": [
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "19",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "retries - 1 if retries < 0: raise ValueError('invalid user response') print(reminder) This function can be called in several ways: giving only the mandatory argument: ask_ok('Do you really want to quit?') giving one of the optional arguments: ask_ok('OK to overwrite the file?', 2) or even giving all arguments: ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!') This example also introduces the in keyword. This tests whether or not a sequence contains a certain value. The default values are evaluated at the point of function definition in the defining scope, so that i = 5 def f(arg=i): print(arg) i = 6 f() will print 5. Important warning: The default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes. For example, the following function accumulates the arguments passed to it on subsequent calls: def f(a, L=[]): L.append(a) return L print(f(1)) print(f(2))",
+          "score": 0.6239471265810801
+        },
+        {
+          "doc_id": "classes",
+          "chunk_id": "24",
+          "title": "Classes",
+          "url": "https://docs.python.org/3.12/tutorial/classes.html",
+          "text": "is an overlap in the hierarchy. Thus, if an attribute is not found in DerivedClassName, it is searched for in Base1, then (recursively) in the base classes of Base1, and if it was not found there, it was searched for in Base2, and so on. In fact, it is slightly more complex than that; the method resolution order changes dynamically to support cooperative calls to super(). This approach is known in some other multiple-inheritance languages as call-next-method and is more powerful than the super call found in single-inheritance languages. Dynamic ordering is necessary because all cases of multiple inheritance exhibit one or more diamond relationships (where at least one of the parent classes can be accessed through multiple paths from the bottommost class). For example, all classes inherit from object, so any case of multiple inheritance provides more than one path to reach object. To keep the base classes from being accessed more than once, the dynamic algorithm linearizes the",
+          "score": 0.6235664529143655
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "18",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "methods. Methods of different types may have the same name without causing ambiguity. (It is possible to define your own object types and methods, using classes, see Classes) The method append() shown in the example is defined for list objects; it adds a new element at the end of the list. In this example it is equivalent to result = result + [a], but more efficient. 4.9. More on Defining Functions It is also possible to define functions with a variable number of arguments. There are three forms, which can be combined. 4.9.1. Default Argument Values The most useful form is to specify a default value for one or more arguments. This creates a function that can be called with fewer arguments than it is defined to allow. For example: def ask_ok(prompt, retries=4, reminder='Please try again!'): while True: reply = input(prompt) if reply in {'y', 'ye', 'yes'}: return True if reply in {'n', 'no', 'nop', 'nope'}: return False retries =",
+          "score": 0.6111455665182992
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "1",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "8.2. Exceptions Even if a statement or expression is syntactically correct, it may cause an error when an attempt is made to execute it. Errors detected during execution are called exceptions and are not unconditionally fatal: you will soon learn how to handle them in Python programs. Most exceptions are not handled by programs, however, and result in error messages as shown here: >>> 10 * (1/0) Traceback (most recent call last): File \"<stdin>\", line 1, in <module> ZeroDivisionError: division by zero >>> 4 + spam*3 Traceback (most recent call last): File \"<stdin>\", line 1, in <module> NameError: name 'spam' is not defined >>> '2' + 2 Traceback (most recent call last): File \"<stdin>\", line 1, in <module> TypeError: can only concatenate str (not \"int\") to str The last line of the error message indicates what happened. Exceptions come in different types, and the type is printed as part of the message: the types in the example are ZeroDivisionError, NameError",
+          "score": 0.608947103655875
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "4",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "over how the value is formatted. The following example rounds pi to three places after the decimal: >>> import math >>> print(f'The value of pi is approximately {math.pi:.3f}.') The value of pi is approximately 3.142. Passing an integer after the ':' will cause that field to be a minimum number of characters wide. This is useful for making columns line up. >>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 7678} >>> for name, phone in table.items(): ... print(f'{name:10} ==> {phone:10d}') ... Sjoerd ==> 4127 Jack ==> 4098 Dcab ==> 7678 Other modifiers can be used to convert the value before it is formatted. '!a' applies ascii(), '!s' applies str(), and '!r' applies repr(): >>> animals = 'eels' >>> print(f'My hovercraft is full of {animals}.') My hovercraft is full of eels. >>> print(f'My hovercraft is full of {animals!r}.') My hovercraft is full of 'eels'. The = specifier can be used to expand an expression to the text of the expression, an",
+          "score": 0.6077314783731711
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "split": "test",
+      "question": "How do I iterate over dictionary keys and values together?",
+      "expected_doc_ids": "datastructures",
+      "section_hint": "Looping Techniques",
+      "verified": "yes",
+      "evidence_note": "5.6 Looping Techniques: dictionary.items() provides each key and value together.",
+      "source_url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.023139209020882845,
+      "answer_seconds": 3.4276249590329826,
+      "answer": "You can iterate over dictionary keys and values together using the items() method. Here's how:\n\n```\nfor key, value in dictionary.items():\n    print(key, value)\n```\n\nThis will print out the keys and values of the dictionary together, in the order they were inserted.\n\nAlternatively, you can use the get() method to get both the key and value, and then print them out:\n\n```\nfor key, value in dictionary.items():\n    print(key, value)\n```\n\nThis will print out the keys and values of the dictionary together, with the key and value separated by a space.\n\nNote that the items() method returns an iterator, so you don't need to use the for loop syntax.",
+      "top_5_chunks": [
+        {
+          "doc_id": "datastructures",
+          "chunk_id": "17",
+          "title": "Data Structures",
+          "url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+          "text": ">>> sorted(tel) ['guido', 'irv', 'jack'] >>> 'guido' in tel True >>> 'jack' not in tel False The dict() constructor builds dictionaries directly from sequences of key-value pairs: >>> dict([('sape', 4139), ('guido', 4127), ('jack', 4098)]) {'sape': 4139, 'guido': 4127, 'jack': 4098} In addition, dict comprehensions can be used to create dictionaries from arbitrary key and value expressions: >>> {x: x**2 for x in (2, 4, 6)} {2: 4, 4: 16, 6: 36} When the keys are simple strings, it is sometimes easier to specify pairs using keyword arguments: >>> dict(sape=4139, guido=4127, jack=4098) {'sape': 4139, 'guido': 4127, 'jack': 4098} 5.6. Looping Techniques When looping through dictionaries, the key and corresponding value can be retrieved at the same time using the items() method. >>> knights = {'gallahad': 'the pure', 'robin': 'the brave'} >>> for k, v in knights.items(): ... print(k, v) ... gallahad the pure robin the brave When looping through a sequence, the position index and corresponding value can be retrieved at",
+          "score": 0.7155050825339239
+        },
+        {
+          "doc_id": "datastructures",
+          "chunk_id": "16",
+          "title": "Data Structures",
+          "url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+          "text": "dictionaries are written on output. The main operations on a dictionary are storing a value with some key and extracting the value given the key. It is also possible to delete a key:value pair with del. If you store using a key that is already in use, the old value associated with that key is forgotten. It is an error to extract a value using a non-existent key. Performing list(d) on a dictionary returns a list of all the keys used in the dictionary, in insertion order (if you want it sorted, just use sorted(d) instead). To check whether a single key is in the dictionary, use the in keyword. Here is a small example using a dictionary: >>> tel = {'jack': 4098, 'sape': 4139} >>> tel['guido'] = 4127 >>> tel {'jack': 4098, 'sape': 4139, 'guido': 4127} >>> tel['jack'] 4098 >>> del tel['sape'] >>> tel['irv'] = 4127 >>> tel {'jack': 4098, 'guido': 4127, 'irv': 4127} >>> list(tel) ['jack', 'guido', 'irv']",
+          "score": 0.7047002934773269
+        },
+        {
+          "doc_id": "datastructures",
+          "chunk_id": "15",
+          "title": "Data Structures",
+          "url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+          "text": "dictionary (see Mapping Types \u2014 dict). Dictionaries are sometimes found in other languages as \u201cassociative memories\u201d or \u201cassociative arrays\u201d. Unlike sequences, which are indexed by a range of numbers, dictionaries are indexed by keys, which can be any immutable type; strings and numbers can always be keys. Tuples can be used as keys if they contain only strings, numbers, or tuples; if a tuple contains any mutable object either directly or indirectly, it cannot be used as a key. You can\u2019t use lists as keys, since lists can be modified in place using index assignments, slice assignments, or methods like append() and extend(). It is best to think of a dictionary as a set of key: value pairs, with the requirement that the keys are unique (within one dictionary). A pair of braces creates an empty dictionary: {}. Placing a comma-separated list of key:value pairs within the braces adds initial key:value pairs to the dictionary; this is also the way",
+          "score": 0.682573118054155
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "6",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "the name of the argument. >>> print('This {food} is {adjective}.'.format( ... food='spam', adjective='absolutely horrible')) This spam is absolutely horrible. Positional and keyword arguments can be arbitrarily combined: >>> print('The story of {0}, {1}, and {other}.'.format('Bill', 'Manfred', ... other='Georg')) The story of Bill, Manfred, and Georg. If you have a really long format string that you don\u2019t want to split up, it would be nice if you could reference the variables to be formatted by name instead of by position. This can be done by simply passing the dict and using square brackets '[]' to access the keys. >>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 8637678} >>> print('Jack: {0[Jack]:d}; Sjoerd: {0[Sjoerd]:d}; ' ... 'Dcab: {0[Dcab]:d}'.format(table)) Jack: 4098; Sjoerd: 4127; Dcab: 8637678 This could also be done by passing the table dictionary as keyword arguments with the ** notation. >>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 8637678} >>> print('Jack: {Jack:d}; Sjoerd: {Sjoerd:d}; Dcab: {Dcab:d}'.format(**table)) Jack: 4098; Sjoerd: 4127; Dcab: 8637678",
+          "score": 0.682301506751209
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "2",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "'\u00c9l\u00e9onore': 'inactive', '\u666f\u592a\u90ce': 'active'} # Strategy: Iterate over a copy for user, status in users.copy().items(): if status == 'inactive': del users[user] # Strategy: Create a new collection active_users = {} for user, status in users.items(): if status == 'active': active_users[user] = status 4.3. The range() Function If you do need to iterate over a sequence of numbers, the built-in function range() comes in handy. It generates arithmetic progressions: >>> for i in range(5): ... print(i) ... 0 1 2 3 4 The given end point is never part of the generated sequence; range(10) generates 10 values, the legal indices for items of a sequence of length 10. It is possible to let the range start at another number, or to specify a different increment (even negative; sometimes this is called the \u2018step\u2019): >>> list(range(5, 10)) [5, 6, 7, 8, 9] >>> list(range(0, 10, 3)) [0, 3, 6, 9] >>> list(range(-10, -100, -30)) [-10, -40, -70] To iterate over the indices",
+          "score": 0.6615369763722375
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "split": "test",
+      "question": "Why is collections.deque preferable to a list for a queue?",
+      "expected_doc_ids": "datastructures",
+      "section_hint": "Using Lists as Queues",
+      "verified": "yes",
+      "evidence_note": "5.1.2 Using Lists as Queues: deque supports efficient operations at either end; removing from a list front shifts elements.",
+      "source_url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.028773291036486626,
+      "answer_seconds": 2.9637210411019623,
+      "answer": "The excerpt does not explicitly state why collections.deque is preferable to a list for a queue. However, based on the information provided, it appears that collections.deque is more suitable for a queue because it has faster append and pop operations from both ends, which is essential for a queue data structure.\n\nThe excerpt mentions that lists are not efficient for this purpose, and that using a list as a queue would require appends and pops from the end of the list, which would be slow. In contrast, collections.deque is designed to have fast appends and pops from both ends, making it a better choice for a queue data structure.",
+      "top_5_chunks": [
+        {
+          "doc_id": "datastructures",
+          "chunk_id": "4",
+          "title": "Data Structures",
+          "url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+          "text": "list are fast, doing inserts or pops from the beginning of a list is slow (because all of the other elements have to be shifted by one). To implement a queue, use collections.deque which was designed to have fast appends and pops from both ends. For example: >>> from collections import deque >>> queue = deque([\"Eric\", \"John\", \"Michael\"]) >>> queue.append(\"Terry\") # Terry arrives >>> queue.append(\"Graham\") # Graham arrives >>> queue.popleft() # The first to arrive now leaves 'Eric' >>> queue.popleft() # The second to arrive now leaves 'John' >>> queue # Remaining queue in order of arrival deque(['Michael', 'Terry', 'Graham']) 5.1.3. List Comprehensions List comprehensions provide a concise way to create lists. Common applications are to make new lists where each element is the result of some operations applied to each member of another sequence or iterable, or to create a subsequence of those elements that satisfy a certain condition. For example, assume we want to create a list of",
+          "score": 0.7994420432948608
+        },
+        {
+          "doc_id": "datastructures",
+          "chunk_id": "3",
+          "title": "Data Structures",
+          "url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+          "text": "are some types that don\u2019t have a defined ordering relation. For example, 3+4j < 5+7j isn\u2019t a valid comparison. 5.1.1. Using Lists as Stacks The list methods make it very easy to use a list as a stack, where the last element added is the first element retrieved (\u201clast-in, first-out\u201d). To add an item to the top of the stack, use append(). To retrieve an item from the top of the stack, use pop() without an explicit index. For example: >>> stack = [3, 4, 5] >>> stack.append(6) >>> stack.append(7) >>> stack [3, 4, 5, 6, 7] >>> stack.pop() 7 >>> stack [3, 4, 5, 6] >>> stack.pop() 6 >>> stack.pop() 5 >>> stack [3, 4] 5.1.2. Using Lists as Queues It is also possible to use a list as a queue, where the first element added is the first element retrieved (\u201cfirst-in, first-out\u201d); however, lists are not efficient for this purpose. While appends and pops from the end of",
+          "score": 0.6897204367063915
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "28",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "the future. 4.9.4. Arbitrary Argument Lists Finally, the least frequently used option is to specify that a function can be called with an arbitrary number of arguments. These arguments will be wrapped up in a tuple (see Tuples and Sequences). Before the variable number of arguments, zero or more normal arguments may occur. def write_multiple_items(file, separator, *args): file.write(separator.join(args)) Normally, these variadic arguments will be last in the list of formal parameters, because they scoop up all remaining input arguments that are passed to the function. Any formal parameters which occur after the *args parameter are \u2018keyword-only\u2019 arguments, meaning that they can only be used as keywords rather than positional arguments. >>> def concat(*args, sep=\"/\"): ... return sep.join(args) ... >>> concat(\"earth\", \"mars\", \"venus\") 'earth/mars/venus' >>> concat(\"earth\", \"mars\", \"venus\", sep=\".\") 'earth.mars.venus' 4.9.5. Unpacking Argument Lists The reverse situation occurs when the arguments are already in a list or tuple but need to be unpacked for a function call requiring separate positional arguments.",
+          "score": 0.6391378392040941
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "3",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "of a sequence, you can combine range() and len() as follows: >>> a = ['Mary', 'had', 'a', 'little', 'lamb'] >>> for i in range(len(a)): ... print(i, a[i]) ... 0 Mary 1 had 2 a 3 little 4 lamb In most such cases, however, it is convenient to use the enumerate() function, see Looping Techniques. A strange thing happens if you just print a range: >>> range(10) range(0, 10) In many ways the object returned by range() behaves as if it is a list, but in fact it isn\u2019t. It is an object which returns the successive items of the desired sequence when you iterate over it, but it doesn\u2019t really make the list, thus saving space. We say such an object is iterable, that is, suitable as a target for functions and constructs that expect something from which they can obtain successive items until the supply is exhausted. We have seen that the for statement is such a construct, while",
+          "score": 0.6288192995748542
+        },
+        {
+          "doc_id": "datastructures",
+          "chunk_id": "1",
+          "title": "Data Structures",
+          "url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+          "text": "returns the last item in the list. It raises an IndexError if the list is empty or the index is outside the list range. list.clear() Remove all items from the list. Similar to del a[:]. list.index(x[, start[, end]]) Return zero-based index in the list of the first item whose value is equal to x. Raises a ValueError if there is no such item. The optional arguments start and end are interpreted as in the slice notation and are used to limit the search to a particular subsequence of the list. The returned index is computed relative to the beginning of the full sequence rather than the start argument. list.count(x) Return the number of times x appears in the list. list.sort(*, key=None, reverse=False) Sort the items of the list in place (the arguments can be used for sort customization, see sorted() for their explanation). list.reverse() Reverse the elements of the list in place. list.copy() Return a shallow copy of the list.",
+          "score": 0.6263635481187998
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "split": "test",
+      "question": "How can code run only when a module is executed as a script?",
+      "expected_doc_ids": "modules",
+      "section_hint": "Executing modules as scripts",
+      "verified": "yes",
+      "evidence_note": "6.1.1 Executing modules as scripts: an __name__ == \"__main__\" guard limits that block to direct execution.",
+      "source_url": "https://docs.python.org/3.12/tutorial/modules.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.027680041966959834,
+      "answer_seconds": 2.363498792052269,
+      "answer": "According to the excerpts, code can run only when a module is executed as a script if it is imported using the `if __name__ == \"__main__\":` statement. This statement checks if the current file is being run directly (i.e., not being imported as a module by another script), and if so, it imports the module and runs the code inside the `if __name__ == \"__main__\":` block.",
+      "top_5_chunks": [
+        {
+          "doc_id": "modules",
+          "chunk_id": "6",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "the __name__ set to \"__main__\". That means that by adding this code at the end of your module: if __name__ == \"__main__\": import sys fib(int(sys.argv[1])) you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the \u201cmain\u201d file: $ python fibo.py 50 0 1 1 2 3 5 8 13 21 34 If the module is imported, the code is not run: >>> import fibo >>> This is often used either to provide a convenient user interface to a module, or for testing purposes (running the module as a script executes a test suite). 6.1.2. The Module Search Path When a module named spam is imported, the interpreter first searches for a built-in module with that name. These module names are listed in sys.builtin_module_names. If not found, it then searches for a file named spam.py in a list of",
+          "score": 0.6997399667558184
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "9",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "line. Second, it does not check the cache if there is no source module. To support a non-source (compiled only) distribution, the compiled module must be in the source directory, and there must not be a source module. Some tips for experts: You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and __doc__ strings. Since some programs may rely on having these available, you should only use this option if you know what you\u2019re doing. \u201cOptimized\u201d modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization. A program doesn\u2019t run any faster when it is read from a .pyc file than when it is read from a .py file; the only thing that\u2019s faster about .pyc files is the speed with which they are loaded. The module compileall can",
+          "score": 0.6971308930928953
+        },
+        {
+          "doc_id": "interpreter",
+          "chunk_id": "2",
+          "title": "Using the Python Interpreter",
+          "url": "https://docs.python.org/3.12/tutorial/interpreter.html",
+          "text": "command, analogous to the shell\u2019s -c option. Since Python statements often contain spaces or other characters that are special to the shell, it is usually advised to quote command in its entirety. Some Python modules are also useful as scripts. These can be invoked using python -m module [arg] ..., which executes the source file for module as if you had spelled out its full name on the command line. When a script file is used, it is sometimes useful to be able to run the script and enter interactive mode afterwards. This can be done by passing -i before the script. All command line options are described in Command line and environment. 2.1.1. Argument Passing When known to the interpreter, the script name and additional arguments thereafter are turned into a list of strings and assigned to the argv variable in the sys module. You can access this list by executing import sys. The length of the list is",
+          "score": 0.6773115084887782
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "13",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "'ProcessLookupError', 'ReferenceError', 'ResourceWarning', 'RuntimeError', 'RuntimeWarning', 'StopIteration', 'SyntaxError', 'SyntaxWarning', 'SystemError', 'SystemExit', 'TabError', 'TimeoutError', 'True', 'TypeError', 'UnboundLocalError', 'UnicodeDecodeError', 'UnicodeEncodeError', 'UnicodeError', 'UnicodeTranslateError', 'UnicodeWarning', 'UserWarning', 'ValueError', 'Warning', 'ZeroDivisionError', '_', '__build_class__', '__debug__', '__doc__', '__import__', '__name__', '__package__', 'abs', 'all', 'any', 'ascii', 'bin', 'bool', 'bytearray', 'bytes', 'callable', 'chr', 'classmethod', 'compile', 'complex', 'copyright', 'credits', 'delattr', 'dict', 'dir', 'divmod', 'enumerate', 'eval', 'exec', 'exit', 'filter', 'float', 'format', 'frozenset', 'getattr', 'globals', 'hasattr', 'hash', 'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass', 'iter', 'len', 'license', 'list', 'locals', 'map', 'max', 'memoryview', 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property', 'quit', 'range', 'repr', 'reversed', 'round', 'set', 'setattr', 'slice', 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple', 'type', 'vars', 'zip'] 6.4. Packages Packages are a way of structuring Python\u2019s module namespace by using \u201cdotted module names\u201d. For example, the module name A.B designates a submodule named B in a package named A. Just like the use of modules saves the authors of different modules from having to worry about each other\u2019s global variable names, the use of",
+          "score": 0.6706973476507401
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "0",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "6. Modules If you quit from the Python interpreter and enter it again, the definitions you have made (functions and variables) are lost. Therefore, if you want to write a somewhat longer program, you are better off using a text editor to prepare the input for the interpreter and running it with that file as input instead. This is known as creating a script. As your program gets longer, you may want to split it into several files for easier maintenance. You may also want to use a handy function that you\u2019ve written in several programs without copying its definition into each program. To support this, Python has a way to put definitions in a file and use them in a script or in an interactive instance of the interpreter. Such a file is called a module; definitions from a module can be imported into other modules or into the main module (the collection of variables that you have access",
+          "score": 0.6650604847891061
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "split": "test",
+      "question": "What are relative imports inside packages?",
+      "expected_doc_ids": "modules",
+      "section_hint": "Intra-package References",
+      "verified": "yes",
+      "evidence_note": "6.4.2 Intra-package References: leading dots in imports identify current or parent packages.",
+      "source_url": "https://docs.python.org/3.12/tutorial/modules.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.02890620892867446,
+      "answer_seconds": 1.456109416903928,
+      "answer": "According to the excerpts, relative imports inside packages are of the form `from module import name`. These imports use leading dots to indicate the current and parent packages involved in the relative import.",
+      "top_5_chunks": [
+        {
+          "doc_id": "modules",
+          "chunk_id": "20",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "the same name from different packages. 6.4.2. Intra-package References When packages are structured into subpackages (as with the sound package in the example), you can use absolute imports to refer to submodules of siblings packages. For example, if the module sound.filters.vocoder needs to use the echo module in the sound.effects package, it can use from sound.effects import echo. You can also write relative imports, with the from module import name form of import statement. These imports use leading dots to indicate the current and parent packages involved in the relative import. From the surround module for example, you might use: from . import echo from .. import formats from ..filters import equalizer Note that relative imports are based on the name of the current module. Since the name of the main module is always \"__main__\", modules intended for use as the main module of a Python application must always use absolute imports. 6.4.3. Packages in Multiple Directories Packages support one",
+          "score": 0.798007875616991
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "17",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "variable defined in the previous item. 6.4.1. Importing * From a Package Now what happens when the user writes from sound.effects import *? Ideally, one would hope that this somehow goes out to the filesystem, finds which submodules are present in the package, and imports them all. This could take a long time and importing sub-modules might have unwanted side-effects that should only happen when the sub-module is explicitly imported. The only solution is for the package author to provide an explicit index of the package. The import statement uses the following convention: if a package\u2019s __init__.py code defines a list named __all__, it is taken to be the list of module names that should be imported when from package import * is encountered. It is up to the package author to keep this list up-to-date when a new version of the package is released. Package authors may also decide not to support it, if they don\u2019t see a use",
+          "score": 0.70667080772904
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "19",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "package sound.effects into the current namespace; it only ensures that the package sound.effects has been imported (possibly running any initialization code in __init__.py) and then imports whatever names are defined in the package. This includes any names defined (and submodules explicitly loaded) by __init__.py. It also includes any submodules of the package that were explicitly loaded by previous import statements. Consider this code: import sound.effects.echo import sound.effects.surround from sound.effects import * In this example, the echo and surround modules are imported in the current namespace because they are defined in the sound.effects package when the from...import statement is executed. (This also works when __all__ is defined.) Although certain modules are designed to export only names that follow certain patterns when you use import *, it is still considered bad practice in production code. Remember, there is nothing wrong with using from package import specific_submodule! In fact, this is the recommended notation unless the importing module needs to use submodules with",
+          "score": 0.7032589978127405
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "18",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "for importing * from their package. For example, the file sound/effects/__init__.py could contain the following code: __all__ = [\"echo\", \"surround\", \"reverse\"] This would mean that from sound.effects import * would import the three named submodules of the sound.effects package. Be aware that submodules might become shadowed by locally defined names. For example, if you added a reverse function to the sound/effects/__init__.py file, the from sound.effects import * would only import the two submodules echo and surround, but not the reverse submodule, because it is shadowed by the locally defined reverse function: __all__ = [ \"echo\", # refers to the 'echo.py' file \"surround\", # refers to the 'surround.py' file \"reverse\", # !!! refers to the 'reverse' function now !!! ] def reverse(msg: str): # <-- this name shadows the 'reverse.py' submodule return msg[::-1] # in the case of a 'from sound.effects import *' If __all__ is not defined, the statement from sound.effects import * does not import all submodules from the",
+          "score": 0.6909702607678178
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "15",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "... effects/ Subpackage for sound effects __init__.py echo.py surround.py reverse.py ... filters/ Subpackage for filters __init__.py equalizer.py vocoder.py karaoke.py ... When importing the package, Python searches through the directories on sys.path looking for the package subdirectory. The __init__.py files are required to make Python treat directories containing the file as packages (unless using a namespace package, a relatively advanced feature). This prevents directories with a common name, such as string, from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, __init__.py can just be an empty file, but it can also execute initialization code for the package or set the __all__ variable, described later. Users of the package can import individual modules from the package, for example: import sound.effects.echo This loads the submodule sound.effects.echo. It must be referenced with its full name. sound.effects.echo.echofilter(input, output, delay=0.7, atten=4) An alternative way of importing the submodule is: from sound.effects import echo This also loads the submodule",
+          "score": 0.6669727263305513
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "split": "test",
+      "question": "Why should I open a file using a with statement?",
+      "expected_doc_ids": "inputoutput",
+      "section_hint": "Reading and Writing Files",
+      "verified": "yes",
+      "evidence_note": "7.2 Reading and Writing Files: with closes the file on block exit including when an exception occurs.",
+      "source_url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.032367708161473274,
+      "answer_seconds": 3.1264930421020836,
+      "answer": "According to the excerpts, you should open a file using a with statement for several reasons:\n\n1. Ensures the file is closed promptly and correctly, even if an exception is raised during file operations.\n2. Allows objects like files to be used in a way that ensures they are always cleaned up promptly and correctly.\n3. Prevents leaving files open for an indeterminate amount of time, which can be a problem in larger applications.\n4. Provides a way to handle multiple unrelated exceptions in a single block of code, making it easier to write robust and error-free code.\n\nBy using a with statement, you can take advantage of these features to write more reliable and efficient code.",
+      "top_5_chunks": [
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "11",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "mode. In text mode, the default when reading is to convert platform-specific line endings (\\n on Unix, \\r\\n on Windows) to just \\n. When writing in text mode, the default is to convert occurrences of \\n back to platform-specific line endings. This behind-the-scenes modification to file data is fine for text files, but will corrupt binary data like that in JPEG or EXE files. Be very careful to use binary mode when reading and writing such files. It is good practice to use the with keyword when dealing with file objects. The advantage is that the file is properly closed after its suite finishes, even if an exception is raised at some point. Using with is also much shorter than writing equivalent try-finally blocks: >>> with open('workfile', encoding=\"utf-8\") as f: ... read_data = f.read() >>> # We can check that the file has been automatically closed. >>> f.closed True If you\u2019re not using the with keyword, then you should call",
+          "score": 0.7391982075907614
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "14",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "using the object succeeded or failed. Look at the following example, which tries to open a file and print its contents to the screen. for line in open(\"myfile.txt\"): print(line, end=\"\") The problem with this code is that it leaves the file open for an indeterminate amount of time after this part of the code has finished executing. This is not an issue in simple scripts, but can be a problem for larger applications. The with statement allows objects like files to be used in a way that ensures they are always cleaned up promptly and correctly. with open(\"myfile.txt\") as f: for line in f: print(line, end=\"\") After the statement is executed, the file f is always closed, even if a problem was encountered while processing the lines. Objects which, like files, provide predefined clean-up actions will indicate this in their documentation. 8.9. Raising and Handling Multiple Unrelated Exceptions There are situations where it is necessary to report several exceptions that",
+          "score": 0.7230798188334744
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "10",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "file will be used. mode can be 'r' when the file will only be read, 'w' for only writing (an existing file with the same name will be erased), and 'a' opens the file for appending; any data written to the file is automatically added to the end. 'r+' opens the file for both reading and writing. The mode argument is optional; 'r' will be assumed if it\u2019s omitted. Normally, files are opened in text mode, that means, you read and write strings from and to the file, which are encoded in a specific encoding. If encoding is not specified, the default is platform dependent (see open()). Because UTF-8 is the modern de-facto standard, encoding=\"utf-8\" is recommended unless you know that you need to use a different encoding. Appending a 'b' to the mode opens the file in binary mode. Binary mode data is read and written as bytes objects. You can not specify encoding when opening file in binary",
+          "score": 0.7020534913749598
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "12",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "f.close() to close the file and immediately free up any system resources used by it. Warning Calling f.write() without using the with keyword or calling f.close() might result in the arguments of f.write() not being completely written to the disk, even if the program exits successfully. After a file object is closed, either by a with statement or by calling f.close(), attempts to use the file object will automatically fail. >>> f.close() >>> f.read() Traceback (most recent call last): File \"<stdin>\", line 1, in <module> ValueError: I/O operation on closed file. 7.2.1. Methods of File Objects The rest of the examples in this section will assume that a file object called f has already been created. To read a file\u2019s contents, call f.read(size), which reads some quantity of data and returns it as a string (in text mode) or bytes object (in binary mode). size is an optional numeric argument. When size is omitted or negative, the entire contents of",
+          "score": 0.6988139925855882
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "15",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "and an opaque number when in text mode. To change the file object\u2019s position, use f.seek(offset, whence). The position is computed from adding offset to a reference point; the reference point is selected by the whence argument. A whence value of 0 measures from the beginning of the file, 1 uses the current file position, and 2 uses the end of the file as the reference point. whence can be omitted and defaults to 0, using the beginning of the file as the reference point. >>> f = open('workfile', 'rb+') >>> f.write(b'0123456789abcdef') 16 >>> f.seek(5) # Go to the 6th byte in the file 5 >>> f.read(1) b'5' >>> f.seek(-3, 2) # Go to the 3rd byte before the end 13 >>> f.read(1) b'd' In text files (those opened without a b in the mode string), only seeks relative to the beginning of the file are allowed (the exception being seeking to the very file end with seek(0, 2)) and",
+          "score": 0.6572198154206657
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "split": "test",
+      "question": "What does opening a file in w mode do to existing contents?",
+      "expected_doc_ids": "inputoutput",
+      "section_hint": "Reading and Writing Files",
+      "verified": "yes",
+      "evidence_note": "7.2 Reading and Writing Files: opening an existing file in w mode erases its contents.",
+      "source_url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.032680375035852194,
+      "answer_seconds": 5.0089686249848455,
+      "answer": "[1] When opening a file in 'w' mode, existing contents are erased. This means that any data written to the file is automatically added to the end of the existing contents, effectively overwriting them.\n\n[2] In text mode, the default when reading is to convert platform-specific line endings to just '\\n'. When writing in text mode, the default is to convert occurrences of '\\n' back to platform-specific line endings. This means that existing contents will not be modified when writing to the file.\n\n[3] When opening a file in 'w' mode, the position of the file object can be changed using the 'seek' method. Existing contents will not be modified when seeking to a different position.\n\n[4] When opening a file in 'w' mode, the file is automatically closed after its suite finishes, even if an exception is raised at some point. This means that existing contents will not be modified when closing the file.\n\n[5] When opening a file in 'w' mode, the end of the file is not automatically reached. The file will be closed when the suite of the file object finishes, even if an exception is raised at some point. This means that existing contents will not be modified when closing the file.",
+      "top_5_chunks": [
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "10",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "file will be used. mode can be 'r' when the file will only be read, 'w' for only writing (an existing file with the same name will be erased), and 'a' opens the file for appending; any data written to the file is automatically added to the end. 'r+' opens the file for both reading and writing. The mode argument is optional; 'r' will be assumed if it\u2019s omitted. Normally, files are opened in text mode, that means, you read and write strings from and to the file, which are encoded in a specific encoding. If encoding is not specified, the default is platform dependent (see open()). Because UTF-8 is the modern de-facto standard, encoding=\"utf-8\" is recommended unless you know that you need to use a different encoding. Appending a 'b' to the mode opens the file in binary mode. Binary mode data is read and written as bytes objects. You can not specify encoding when opening file in binary",
+          "score": 0.7404519441163198
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "11",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "mode. In text mode, the default when reading is to convert platform-specific line endings (\\n on Unix, \\r\\n on Windows) to just \\n. When writing in text mode, the default is to convert occurrences of \\n back to platform-specific line endings. This behind-the-scenes modification to file data is fine for text files, but will corrupt binary data like that in JPEG or EXE files. Be very careful to use binary mode when reading and writing such files. It is good practice to use the with keyword when dealing with file objects. The advantage is that the file is properly closed after its suite finishes, even if an exception is raised at some point. Using with is also much shorter than writing equivalent try-finally blocks: >>> with open('workfile', encoding=\"utf-8\") as f: ... read_data = f.read() >>> # We can check that the file has been automatically closed. >>> f.closed True If you\u2019re not using the with keyword, then you should call",
+          "score": 0.6830498777971151
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "15",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "and an opaque number when in text mode. To change the file object\u2019s position, use f.seek(offset, whence). The position is computed from adding offset to a reference point; the reference point is selected by the whence argument. A whence value of 0 measures from the beginning of the file, 1 uses the current file position, and 2 uses the end of the file as the reference point. whence can be omitted and defaults to 0, using the beginning of the file as the reference point. >>> f = open('workfile', 'rb+') >>> f.write(b'0123456789abcdef') 16 >>> f.seek(5) # Go to the 6th byte in the file 5 >>> f.read(1) b'5' >>> f.seek(-3, 2) # Go to the 3rd byte before the end 13 >>> f.read(1) b'd' In text files (those opened without a b in the mode string), only seeks relative to the beginning of the file are allowed (the exception being seeking to the very file end with seek(0, 2)) and",
+          "score": 0.650364777162898
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "12",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "f.close() to close the file and immediately free up any system resources used by it. Warning Calling f.write() without using the with keyword or calling f.close() might result in the arguments of f.write() not being completely written to the disk, even if the program exits successfully. After a file object is closed, either by a with statement or by calling f.close(), attempts to use the file object will automatically fail. >>> f.close() >>> f.read() Traceback (most recent call last): File \"<stdin>\", line 1, in <module> ValueError: I/O operation on closed file. 7.2.1. Methods of File Objects The rest of the examples in this section will assume that a file object called f has already been created. To read a file\u2019s contents, call f.read(size), which reads some quantity of data and returns it as a string (in text mode) or bytes object (in binary mode). size is an optional numeric argument. When size is omitted or negative, the entire contents of",
+          "score": 0.6287324398631957
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "13",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "the file will be read and returned; it\u2019s your problem if the file is twice as large as your machine\u2019s memory. Otherwise, at most size characters (in text mode) or size bytes (in binary mode) are read and returned. If the end of the file has been reached, f.read() will return an empty string (''). >>> f.read() 'This is the entire file.\\n' >>> f.read() '' f.readline() reads a single line from the file; a newline character (\\n) is left at the end of the string, and is only omitted on the last line of the file if the file doesn\u2019t end in a newline. This makes the return value unambiguous; if f.readline() returns an empty string, the end of the file has been reached, while a blank line is represented by '\\n', a string containing only a single newline. >>> f.readline() 'This is the first line of the file.\\n' >>> f.readline() 'Second line of the file\\n' >>> f.readline() '' For",
+          "score": 0.614908921958349
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "split": "test",
+      "question": "When does the finally clause execute?",
+      "expected_doc_ids": "errors",
+      "section_hint": "Defining Clean-up Actions",
+      "verified": "yes",
+      "evidence_note": "8.7 Defining Clean-up Actions: finally executes when leaving try whether an exception occurred or not.",
+      "source_url": "https://docs.python.org/3.12/tutorial/errors.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.030194208957254887,
+      "answer_seconds": 3.557984125101939,
+      "answer": "According to the excerpts, the finally clause executes when the try statement completes, regardless of whether an exception was raised or not. This is stated in point [2] of the Errors and Exceptions section:\n\n\"If the finally clause executes a break, continue or return statement, exceptions are not re-raised. If the try statement reaches a break, continue or return statement, the finally clause will execute just prior to the break, continue or return statement\u2019s execution.\"\n\nAdditionally, the finally clause is executed after the loop finishes its final iteration in a for or while loop, as stated in point [4] of the More Control Flow Tools section:\n\n\"In a for loop, the else clause is executed after the loop finishes its final iteration, that is, if no break occurred. In a while loop, it\u2019s executed after the loop\u2019s condition becomes false.\"",
+      "top_5_chunks": [
+        {
+          "doc_id": "errors",
+          "chunk_id": "13",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "ZeroDivisionError: ... print(\"division by zero!\") ... else: ... print(\"result is\", result) ... finally: ... print(\"executing finally clause\") ... >>> divide(2, 1) result is 2.0 executing finally clause >>> divide(2, 0) division by zero! executing finally clause >>> divide(\"2\", \"1\") executing finally clause Traceback (most recent call last): File \"<stdin>\", line 1, in <module> File \"<stdin>\", line 3, in divide TypeError: unsupported operand type(s) for /: 'str' and 'str' As you can see, the finally clause is executed in any event. The TypeError raised by dividing two strings is not handled by the except clause and therefore re-raised after the finally clause has been executed. In real world applications, the finally clause is useful for releasing external resources (such as files or network connections), regardless of whether the use of the resource was successful. 8.8. Predefined Clean-up Actions Some objects define standard clean-up actions to be undertaken when the object is no longer needed, regardless of whether or not the operation",
+          "score": 0.7476555846716536
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "12",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "may be handled by an except clause. If the exception is not handled by an except clause, the exception is re-raised after the finally clause has been executed. An exception could occur during execution of an except or else clause. Again, the exception is re-raised after the finally clause has been executed. If the finally clause executes a break, continue or return statement, exceptions are not re-raised. If the try statement reaches a break, continue or return statement, the finally clause will execute just prior to the break, continue or return statement\u2019s execution. If a finally clause includes a return statement, the returned value will be the one from the finally clause\u2019s return statement, not the value from the try clause\u2019s return statement. For example: >>> def bool_return(): ... try: ... return True ... finally: ... return False ... >>> bool_return() False A more complicated example: >>> def divide(x, y): ... try: ... result = x / y ... except",
+          "score": 0.7237193023420125
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "11",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "number of attributes that allow information about the error to be extracted by handlers for the exception. Most exceptions are defined with names that end in \u201cError\u201d, similar to the naming of the standard exceptions. Many standard modules define their own exceptions to report errors that may occur in functions they define. 8.7. Defining Clean-up Actions The try statement has another optional clause which is intended to define clean-up actions that must be executed under all circumstances. For example: >>> try: ... raise KeyboardInterrupt ... finally: ... print('Goodbye, world!') ... Goodbye, world! Traceback (most recent call last): File \"<stdin>\", line 2, in <module> KeyboardInterrupt If a finally clause is present, the finally clause will execute as the last task before the try statement completes. The finally clause runs whether or not the try statement produces an exception. The following points discuss more complex cases when an exception occurs: If an exception occurs during execution of the try clause, the exception",
+          "score": 0.7044359846802868
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "5",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "odd number 3 Found an even number 4 Found an odd number 5 Found an even number 6 Found an odd number 7 Found an even number 8 Found an odd number 9 4.5. else Clauses on Loops In a for or while loop the break statement may be paired with an else clause. If the loop finishes without executing the break, the else clause executes. In a for loop, the else clause is executed after the loop finishes its final iteration, that is, if no break occurred. In a while loop, it\u2019s executed after the loop\u2019s condition becomes false. In either kind of loop, the else clause is not executed if the loop was terminated by a break. Of course, other ways of ending the loop early, such as a return or a raised exception, will also skip execution of the else clause. This is exemplified in the following for loop, which searches for prime numbers: >>> for n",
+          "score": 0.660543983230163
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "3",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "system supports); note that a user-generated interruption is signalled by raising the KeyboardInterrupt exception. >>> while True: ... try: ... x = int(input(\"Please enter a number: \")) ... break ... except ValueError: ... print(\"Oops! That was no valid number. Try again...\") ... The try statement works as follows. First, the try clause (the statement(s) between the try and except keywords) is executed. If no exception occurs, the except clause is skipped and execution of the try statement is finished. If an exception occurs during execution of the try clause, the rest of the clause is skipped. Then, if its type matches the exception named after the except keyword, the except clause is executed, and then execution continues after the try/except block. If an exception occurs which does not match the exception named in the except clause, it is passed on to outer try statements; if no handler is found, it is an unhandled exception and execution stops with an error",
+          "score": 0.6192970700920576
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "split": "test",
+      "question": "How do I define a custom exception class?",
+      "expected_doc_ids": "errors",
+      "section_hint": "User-defined Exceptions",
+      "verified": "yes",
+      "evidence_note": "8.6 User-defined Exceptions: define an exception class derived directly or indirectly from Exception.",
+      "source_url": "https://docs.python.org/3.12/tutorial/errors.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.028002958046272397,
+      "answer_seconds": 6.40764983301051,
+      "answer": "You can define a custom exception class by creating a new class that inherits from the built-in `Exception` class. Here's an example:\n```\nclass CustomException(Exception):\n    pass\n```\nThis defines a new exception class called `CustomException` that inherits from the built-in `Exception` class. You can then use this class to raise custom exceptions in your code.\n\nFor example:\n```\ntry:\n    # code that might raise a custom exception\nexcept CustomException as e:\n    print(f\"Caught custom exception: {e}\")\n```\nNote that you can also add additional attributes or methods to the custom exception class to provide more information about the exception.\n\nAlternatively, you can define a custom exception class by creating a new class that inherits from the `Exception` class and adds your own attributes and methods. For example:\n```\nclass CustomException(Exception):\n    def __init__(self, message, code):\n        self.message = message\n        self.code = code\n\n    def __str__(self):\n        return f\"{self.message} ({self.code})\"\n```\nThis defines a custom exception class called `CustomException` that has two attributes: `message` and `code`. The `__str__` method is used to provide a string representation of the exception.\n\nYou can then use this class to raise custom exceptions in your code:\n```\ntry:\n    # code that might raise a custom exception\nexcept CustomException as e:\n    print(f\"Caught custom exception: {e}\")\n```\nNote that you can also use the `raise` statement to raise a custom exception, like this:\n```\nraise CustomException(\"Custom exception message\", 1)\n```\nThis will raise a `CustomException` instance",
+      "top_5_chunks": [
+        {
+          "doc_id": "errors",
+          "chunk_id": "2",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "and TypeError. The string printed as the exception type is the name of the built-in exception that occurred. This is true for all built-in exceptions, but need not be true for user-defined exceptions (although it is a useful convention). Standard exception names are built-in identifiers (not reserved keywords). The rest of the line provides detail based on the type of exception and what caused it. The preceding part of the error message shows the context where the exception occurred, in the form of a stack traceback. In general it contains a stack traceback listing source lines; however, it will not display lines read from standard input. Built-in Exceptions lists the built-in exceptions and their meanings. 8.3. Handling Exceptions It is possible to write programs that handle selected exceptions. Look at the following example, which asks the user for input until a valid integer has been entered, but allows the user to interrupt the program (using Control-C or whatever the operating",
+          "score": 0.7477482439826035
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "5",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "would have printed B, B, B \u2014 the first matching except clause is triggered. When an exception occurs, it may have associated values, also known as the exception\u2019s arguments. The presence and types of the arguments depend on the exception type. The except clause may specify a variable after the exception name. The variable is bound to the exception instance which typically has an args attribute that stores the arguments. For convenience, builtin exception types define __str__() to print all the arguments without explicitly accessing .args. >>> try: ... raise Exception('spam', 'eggs') ... except Exception as inst: ... print(type(inst)) # the exception type ... print(inst.args) # arguments stored in .args ... print(inst) # __str__ allows args to be printed directly, ... # but may be overridden in exception subclasses ... x, y = inst.args # unpack args ... print('x =', x) ... print('y =', y) ... <class 'Exception'> ('spam', 'eggs') ('spam', 'eggs') x = spam y = eggs The exception\u2019s",
+          "score": 0.7273175375371161
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "6",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "__str__() output is printed as the last part (\u2018detail\u2019) of the message for unhandled exceptions. BaseException is the common base class of all exceptions. One of its subclasses, Exception, is the base class of all the non-fatal exceptions. Exceptions which are not subclasses of Exception are not typically handled, because they are used to indicate that the program should terminate. They include SystemExit which is raised by sys.exit() and KeyboardInterrupt which is raised when a user wishes to interrupt the program. Exception can be used as a wildcard that catches (almost) everything. However, it is good practice to be as specific as possible with the types of exceptions that we intend to handle, and to allow any unexpected exceptions to propagate on. The most common pattern for handling Exception is to print or log the exception and then re-raise it (allowing a caller to handle the exception as well): import sys try: f = open('myfile.txt') s = f.readline() i =",
+          "score": 0.7244390497022477
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "15",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "have occurred. This is often the case in concurrency frameworks, when several tasks may have failed in parallel, but there are also other use cases where it is desirable to continue execution and collect multiple errors rather than raise the first exception. The builtin ExceptionGroup wraps a list of exception instances so that they can be raised together. It is an exception itself, so it can be caught like any other exception. >>> def f(): ... excs = [OSError('error 1'), SystemError('error 2')] ... raise ExceptionGroup('there were problems', excs) ... >>> f() + Exception Group Traceback (most recent call last): | File \"<stdin>\", line 1, in <module> | File \"<stdin>\", line 3, in f | ExceptionGroup: there were problems +-+---------------- 1 ---------------- | OSError: error 1 +---------------- 2 ---------------- | SystemError: error 2 +------------------------------------ >>> try: ... f() ... except Exception as e: ... print(f'caught {type(e)}: e') ... caught <class 'ExceptionGroup'>: e >>> By using except* instead of except, we can",
+          "score": 0.7221485596988386
+        },
+        {
+          "doc_id": "errors",
+          "chunk_id": "10",
+          "title": "Errors and Exceptions",
+          "url": "https://docs.python.org/3.12/tutorial/errors.html",
+          "text": "ConnectionError as exc: ... raise RuntimeError('Failed to open database') from exc ... Traceback (most recent call last): File \"<stdin>\", line 2, in <module> File \"<stdin>\", line 2, in func ConnectionError The above exception was the direct cause of the following exception: Traceback (most recent call last): File \"<stdin>\", line 4, in <module> RuntimeError: Failed to open database It also allows disabling automatic exception chaining using the from None idiom: >>> try: ... open('database.sqlite') ... except OSError: ... raise RuntimeError from None ... Traceback (most recent call last): File \"<stdin>\", line 4, in <module> RuntimeError For more information about chaining mechanics, see Built-in Exceptions. 8.6. User-defined Exceptions Programs may name their own exceptions by creating a new exception class (see Classes for more about Python classes). Exceptions should typically be derived from the Exception class, either directly or indirectly. Exception classes can be defined which do anything any other class can do, but are usually kept simple, often only offering a",
+          "score": 0.7114736355631956
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "split": "test",
+      "question": "How can a subclass override a method?",
+      "expected_doc_ids": "classes",
+      "section_hint": "Inheritance",
+      "verified": "yes",
+      "evidence_note": "9.5 Inheritance: a derived class can define a method with the same name to override its inherited implementation.",
+      "source_url": "https://docs.python.org/3.12/tutorial/classes.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.028267874848097563,
+      "answer_seconds": 3.472976916935295,
+      "answer": "[1] Classes\nA subclass can override a method by providing a different implementation of the method in its own class. This is done by defining a method with the same name, return type, and parameter list as the method in the base class, but with a different implementation. The subclass can then use this overridden method in its own class, and the method will be called by the base class's method.\n\n[2] Classes\nFor example, consider a base class `Animal` with a method `sound()`. A subclass `Dog` can override this method by providing a different implementation, such as `sound() = lambda self: \"Woof!\"`. When the `sound()` method is called on an instance of `Dog`, it will be called instead of the original `sound()` method in `Animal`.",
+      "top_5_chunks": [
+        {
+          "doc_id": "classes",
+          "chunk_id": "22",
+          "title": "Classes",
+          "url": "https://docs.python.org/3.12/tutorial/classes.html",
+          "text": "base class. This rule is applied recursively if the base class itself is derived from some other class. There\u2019s nothing special about instantiation of derived classes: DerivedClassName() creates a new instance of the class. Method references are resolved as follows: the corresponding class attribute is searched, descending down the chain of base classes if necessary, and the method reference is valid if this yields a function object. Derived classes may override methods of their base classes. Because methods have no special privileges when calling other methods of the same object, a method of a base class that calls another method defined in the same base class may end up calling a method of a derived class that overrides it. (For C++ programmers: all methods in Python are effectively virtual.) An overriding method in a derived class may in fact want to extend rather than simply replace the base class method of the same name. There is a simple way to",
+          "score": 0.7552483060953163
+        },
+        {
+          "doc_id": "classes",
+          "chunk_id": "15",
+          "title": "Classes",
+          "url": "https://docs.python.org/3.12/tutorial/classes.html",
+          "text": "methods is that the instance object is passed as the first argument of the function. In our example, the call x.f() is exactly equivalent to MyClass.f(x). In general, calling a method with a list of n arguments is equivalent to calling the corresponding function with an argument list that is created by inserting the method\u2019s instance object before the first argument. In general, methods work as follows. When a non-data attribute of an instance is referenced, the instance\u2019s class is searched. If the name denotes a valid class attribute that is a function object, references to both the instance object and the function object are packed into a method object. When the method object is called with an argument list, a new argument list is constructed from the instance object and the argument list, and the function object is called with this new argument list. 9.3.5. Class and Instance Variables Generally speaking, instance variables are for data unique to each",
+          "score": 0.686505967884258
+        },
+        {
+          "doc_id": "classes",
+          "chunk_id": "24",
+          "title": "Classes",
+          "url": "https://docs.python.org/3.12/tutorial/classes.html",
+          "text": "is an overlap in the hierarchy. Thus, if an attribute is not found in DerivedClassName, it is searched for in Base1, then (recursively) in the base classes of Base1, and if it was not found there, it was searched for in Base2, and so on. In fact, it is slightly more complex than that; the method resolution order changes dynamically to support cooperative calls to super(). This approach is known in some other multiple-inheritance languages as call-next-method and is more powerful than the super call found in single-inheritance languages. Dynamic ordering is necessary because all cases of multiple inheritance exhibit one or more diamond relationships (where at least one of the parent classes can be accessed through multiple paths from the bottommost class). For example, all classes inherit from object, so any case of multiple inheritance provides more than one path to reach object. To keep the base classes from being accessed more than once, the dynamic algorithm linearizes the",
+          "score": 0.6853509710728798
+        },
+        {
+          "doc_id": "classes",
+          "chunk_id": "25",
+          "title": "Classes",
+          "url": "https://docs.python.org/3.12/tutorial/classes.html",
+          "text": "search order in a way that preserves the left-to-right ordering specified in each class, that calls each parent only once, and that is monotonic (meaning that a class can be subclassed without affecting the precedence order of its parents). Taken together, these properties make it possible to design reliable and extensible classes with multiple inheritance. For more detail, see The Python 2.3 Method Resolution Order. 9.6. Private Variables \u201cPrivate\u201d instance variables that cannot be accessed except from inside an object don\u2019t exist in Python. However, there is a convention that is followed by most Python code: a name prefixed with an underscore (e.g. _spam) should be treated as a non-public part of the API (whether it is a function, a method or a data member). It should be considered an implementation detail and subject to change without notice. Since there is a valid use-case for class-private members (namely to avoid name clashes of names with names defined by subclasses), there",
+          "score": 0.6847089234362558
+        },
+        {
+          "doc_id": "classes",
+          "chunk_id": "23",
+          "title": "Classes",
+          "url": "https://docs.python.org/3.12/tutorial/classes.html",
+          "text": "call the base class method directly: just call BaseClassName.methodname(self, arguments). This is occasionally useful to clients as well. (Note that this only works if the base class is accessible as BaseClassName in the global scope.) Python has two built-in functions that work with inheritance: Use isinstance() to check an instance\u2019s type: isinstance(obj, int) will be True only if obj.__class__ is int or some class derived from int. Use issubclass() to check class inheritance: issubclass(bool, int) is True since bool is a subclass of int. However, issubclass(float, int) is False since float is not a subclass of int. 9.5.1. Multiple Inheritance Python supports a form of multiple inheritance as well. A class definition with multiple base classes looks like this: class DerivedClassName(Base1, Base2, Base3): <statement-1> . . . <statement-N> For most purposes, in the simplest cases, you can think of the search for attributes inherited from a parent class as depth-first, left-to-right, not searching twice in the same class where there",
+          "score": 0.6809186081654752
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "split": "test",
+      "question": "How does yield work in a generator?",
+      "expected_doc_ids": "classes",
+      "section_hint": "Generators",
+      "verified": "yes",
+      "evidence_note": "9.9 Generators: yield produces a value and preserves execution state for the next iteration.",
+      "source_url": "https://docs.python.org/3.12/tutorial/classes.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.028547082794830203,
+      "answer_seconds": 6.640225374838337,
+      "answer": "[1] Generators use the yield statement to produce a series of values on demand. When a generator is created, it starts executing the code in the __next__ method. The __next__ method checks if the current index is less than the length of the data. If it is, the method returns the value at the current index. If it's not, the method returns None and the execution continues to the next iteration.\n\n[2] The yield statement is used to produce a series of values. When a generator is created, it starts executing the code in the __next__ method. The __next__ method checks if the current index is less than the length of the data. If it is, the method returns the value at the current index. If it's not, the method returns None and the execution continues to the next iteration.\n\n[3] The yield statement is used to produce a series of values on demand. When a generator is created, it starts executing the code in the __next__ method. The __next__ method checks if the current index is less than the length of the data. If it is, the method returns the value at the current index. If it's not, the method returns None and the execution continues to the next iteration.\n\n[4] The yield statement is used to produce a series of values on demand. When a generator is created, it starts executing the code in the __next__ method. The __next__ method checks if the current index is less than the length of the data. If it is, the method returns the value at the current index. If it's not, the method returns None and the execution continues to the next iteration.\n\n[5] The yield statement is",
+      "top_5_chunks": [
+        {
+          "doc_id": "classes",
+          "chunk_id": "30",
+          "title": "Classes",
+          "url": "https://docs.python.org/3.12/tutorial/classes.html",
+          "text": "defines __next__(), then __iter__() can just return self: class Reverse: \"\"\"Iterator for looping over a sequence backwards.\"\"\" def __init__(self, data): self.data = data self.index = len(data) def __iter__(self): return self def __next__(self): if self.index == 0: raise StopIteration self.index = self.index - 1 return self.data[self.index] >>> rev = Reverse('spam') >>> iter(rev) <__main__.Reverse object at 0x00A1DB50> >>> for char in rev: ... print(char) ... m a p s 9.9. Generators Generators are a simple and powerful tool for creating iterators. They are written like regular functions but use the yield statement whenever they want to return data. Each time next() is called on it, the generator resumes where it left off (it remembers all the data values and which statement was last executed). An example shows that generators can be trivially easy to create: def reverse(data): for index in range(len(data)-1, -1, -1): yield data[index] >>> for char in reverse('golf'): ... print(char) ... f l o g Anything that can be done",
+          "score": 0.6470138938262291
+        },
+        {
+          "doc_id": "classes",
+          "chunk_id": "31",
+          "title": "Classes",
+          "url": "https://docs.python.org/3.12/tutorial/classes.html",
+          "text": "with generators can also be done with class-based iterators as described in the previous section. What makes generators so compact is that the __iter__() and __next__() methods are created automatically. Another key feature is that the local variables and execution state are automatically saved between calls. This made the function easier to write and much more clear than an approach using instance variables like self.index and self.data. In addition to automatic method creation and saving program state, when generators terminate, they automatically raise StopIteration. In combination, these features make it easy to create iterators with no more effort than writing a regular function. 9.10. Generator Expressions Some simple generators can be coded succinctly as expressions using a syntax similar to list comprehensions but with parentheses instead of square brackets. These expressions are designed for situations where the generator is used right away by an enclosing function. Generator expressions are more compact but less versatile than full generator definitions and tend",
+          "score": 0.6387646880475774
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "2",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "'\u00c9l\u00e9onore': 'inactive', '\u666f\u592a\u90ce': 'active'} # Strategy: Iterate over a copy for user, status in users.copy().items(): if status == 'inactive': del users[user] # Strategy: Create a new collection active_users = {} for user, status in users.items(): if status == 'active': active_users[user] = status 4.3. The range() Function If you do need to iterate over a sequence of numbers, the built-in function range() comes in handy. It generates arithmetic progressions: >>> for i in range(5): ... print(i) ... 0 1 2 3 4 The given end point is never part of the generated sequence; range(10) generates 10 values, the legal indices for items of a sequence of length 10. It is possible to let the range start at another number, or to specify a different increment (even negative; sometimes this is called the \u2018step\u2019): >>> list(range(5, 10)) [5, 6, 7, 8, 9] >>> list(range(0, 10, 3)) [0, 3, 6, 9] >>> list(range(-10, -100, -30)) [-10, -40, -70] To iterate over the indices",
+          "score": 0.6334458896154124
+        },
+        {
+          "doc_id": "inputoutput",
+          "chunk_id": "4",
+          "title": "Input and Output",
+          "url": "https://docs.python.org/3.12/tutorial/inputoutput.html",
+          "text": "over how the value is formatted. The following example rounds pi to three places after the decimal: >>> import math >>> print(f'The value of pi is approximately {math.pi:.3f}.') The value of pi is approximately 3.142. Passing an integer after the ':' will cause that field to be a minimum number of characters wide. This is useful for making columns line up. >>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 7678} >>> for name, phone in table.items(): ... print(f'{name:10} ==> {phone:10d}') ... Sjoerd ==> 4127 Jack ==> 4098 Dcab ==> 7678 Other modifiers can be used to convert the value before it is formatted. '!a' applies ascii(), '!s' applies str(), and '!r' applies repr(): >>> animals = 'eels' >>> print(f'My hovercraft is full of {animals}.') My hovercraft is full of eels. >>> print(f'My hovercraft is full of {animals!r}.') My hovercraft is full of 'eels'. The = specifier can be used to expand an expression to the text of the expression, an",
+          "score": 0.5908129429157222
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "20",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "print(f(3)) This will print [1] [1, 2] [1, 2, 3] If you don\u2019t want the default to be shared between subsequent calls, you can write the function like this instead: def f(a, L=None): if L is None: L = [] L.append(a) return L 4.9.2. Keyword Arguments Functions can also be called using keyword arguments of the form kwarg=value. For instance, the following function: def parrot(voltage, state='a stiff', action='voom', type='Norwegian Blue'): print(\"-- This parrot wouldn't\", action, end=' ') print(\"if you put\", voltage, \"volts through it.\") print(\"-- Lovely plumage, the\", type) print(\"-- It's\", state, \"!\") accepts one required argument (voltage) and three optional arguments (state, action, and type). This function can be called in any of the following ways: parrot(1000) # 1 positional argument parrot(voltage=1000) # 1 keyword argument parrot(voltage=1000000, action='VOOOOOM') # 2 keyword arguments parrot(action='VOOOOOM', voltage=1000000) # 2 keyword arguments parrot('a million', 'bereft of life', 'jump') # 3 positional arguments parrot('a thousand', state='pushing up the daisies') # 1 positional, 1 keyword",
+          "score": 0.5862203082212352
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "split": "test",
+      "question": "What does the glob module do?",
+      "expected_doc_ids": "stdlib",
+      "section_hint": "File Wildcards",
+      "verified": "yes",
+      "evidence_note": "10.2 File Wildcards: glob finds filenames matching wildcard patterns.",
+      "source_url": "https://docs.python.org/3.12/tutorial/stdlib.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.033436124911531806,
+      "answer_seconds": 1.1858876668848097,
+      "answer": "The glob module provides a function for making file lists from directory wildcard searches.",
+      "top_5_chunks": [
+        {
+          "doc_id": "stdlib",
+          "chunk_id": "1",
+          "title": "Brief Tour of the Standard Library",
+          "url": "https://docs.python.org/3.12/tutorial/stdlib.html",
+          "text": "The glob module provides a function for making file lists from directory wildcard searches: >>> import glob >>> glob.glob('*.py') ['primes.py', 'random.py', 'quote.py'] 10.3. Command Line Arguments Common utility scripts often need to process command line arguments. These arguments are stored in the sys module\u2019s argv attribute as a list. For instance, let\u2019s take the following demo.py file: # File demo.py import sys print(sys.argv) Here is the output from running python demo.py one two three at the command line: ['demo.py', 'one', 'two', 'three'] The argparse module provides a more sophisticated mechanism to process command line arguments. The following script extracts one or more filenames and an optional number of lines to be displayed: import argparse parser = argparse.ArgumentParser( prog='top', description='Show top lines from each file') parser.add_argument('filenames', nargs='+') parser.add_argument('-l', '--lines', type=int, default=10) args = parser.parse_args() print(args) When run at the command line with python top.py --lines=5 alpha.txt beta.txt, the script sets args.lines to 5 and args.filenames to ['alpha.txt', 'beta.txt']. 10.4. Error Output",
+          "score": 0.6722294834118114
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "6",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "the __name__ set to \"__main__\". That means that by adding this code at the end of your module: if __name__ == \"__main__\": import sys fib(int(sys.argv[1])) you can make the file usable as a script as well as an importable module, because the code that parses the command line only runs if the module is executed as the \u201cmain\u201d file: $ python fibo.py 50 0 1 1 2 3 5 8 13 21 34 If the module is imported, the code is not run: >>> import fibo >>> This is often used either to provide a convenient user interface to a module, or for testing purposes (running the module as a script executes a test suite). 6.1.2. The Module Search Path When a module named spam is imported, the interpreter first searches for a built-in module with that name. These module names are listed in sys.builtin_module_names. If not found, it then searches for a file named spam.py in a list of",
+          "score": 0.6207221530675667
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "9",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "line. Second, it does not check the cache if there is no source module. To support a non-source (compiled only) distribution, the compiled module must be in the source directory, and there must not be a source module. Some tips for experts: You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and __doc__ strings. Since some programs may rely on having these available, you should only use this option if you know what you\u2019re doing. \u201cOptimized\u201d modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization. A program doesn\u2019t run any faster when it is read from a .pyc file than when it is read from a .py file; the only thing that\u2019s faster about .pyc files is the speed with which they are loaded. The module compileall can",
+          "score": 0.6152641968878666
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "1",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "to in a script executed at the top level and in calculator mode). A module is a file containing Python definitions and statements. The file name is the module name with the suffix .py appended. Within a module, the module\u2019s name (as a string) is available as the value of the global variable __name__. For instance, use your favorite text editor to create a file called fibo.py in the current directory with the following contents: # Fibonacci numbers module def fib(n): # write Fibonacci series up to n a, b = 0, 1 while a < n: print(a, end=' ') a, b = b, a+b print() def fib2(n): # return Fibonacci series up to n result = [] a, b = 0, 1 while a < n: result.append(a) a, b = b, a+b return result Now enter the Python interpreter and import this module with the following command: >>> import fibo This does not add the names of the functions",
+          "score": 0.6082555263927077
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "2",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "defined in fibo directly to the current namespace (see Python Scopes and Namespaces for more details); it only adds the module name fibo there. Using the module name you can access the functions: >>> fibo.fib(1000) 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 >>> fibo.fib2(100) [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89] >>> fibo.__name__ 'fibo' If you intend to use a function often you can assign it to a local name: >>> fib = fibo.fib >>> fib(500) 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 6.1. More on Modules A module can contain executable statements as well as function definitions. These statements are intended to initialize the module. They are executed only the first time the module name is encountered in an import statement. [1] (They are also run if the file is executed as a script.) Each module",
+          "score": 0.599742124029726
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "split": "test",
+      "question": "How can doctest check examples inside documentation strings?",
+      "expected_doc_ids": "stdlib",
+      "section_hint": "Quality Control",
+      "verified": "yes",
+      "evidence_note": "10.11 Quality Control: doctest scans docstrings and checks examples against their expected output.",
+      "source_url": "https://docs.python.org/3.12/tutorial/stdlib.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.02567383390851319,
+      "answer_seconds": 1.5763110839761794,
+      "answer": "[1] Test construction is as simple as cutting-and-pasting a typical call along with its results into the docstring.\n\nThis implies that doctest can check examples inside documentation strings by directly inserting the examples into the docstring.",
+      "top_5_chunks": [
+        {
+          "doc_id": "stdlib",
+          "chunk_id": "6",
+          "title": "Brief Tour of the Standard Library",
+          "url": "https://docs.python.org/3.12/tutorial/stdlib.html",
+          "text": "to timeit\u2019s fine level of granularity, the profile and pstats modules provide tools for identifying time critical sections in larger blocks of code. 10.11. Quality Control One approach for developing high quality software is to write tests for each function as it is developed and to run those tests frequently during the development process. The doctest module provides a tool for scanning a module and validating tests embedded in a program\u2019s docstrings. Test construction is as simple as cutting-and-pasting a typical call along with its results into the docstring. This improves the documentation by providing the user with an example and it allows the doctest module to make sure the code remains true to the documentation: def average(values): \"\"\"Computes the arithmetic mean of a list of numbers. >>> print(average([20, 30, 70])) 40.0 \"\"\" return sum(values) / len(values) import doctest doctest.testmod() # automatically validate the embedded tests The unittest module is not as effortless as the doctest module, but it allows",
+          "score": 0.6966137960116808
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "14",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "34 55 89 144 233 377 610 987 1597 The keyword def introduces a function definition. It must be followed by the function name and the parenthesized list of formal parameters. The statements that form the body of the function start at the next line, and must be indented. The first statement of the function body can optionally be a string literal; this string literal is the function\u2019s documentation string, or docstring. (More about docstrings can be found in the section Documentation Strings.) There are tools which use docstrings to automatically produce online or printed documentation, or to let the user interactively browse through code; it\u2019s good practice to include docstrings in code that you write, so make a habit of it. The execution of a function introduces a new symbol table used for the local variables of the function. More precisely, all variable assignments in a function store the value in the local symbol table; whereas variable references first",
+          "score": 0.648787633093672
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "31",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "(except if the name happens to be a verb describing a function\u2019s operation). This line should begin with a capital letter and end with a period. If there are more lines in the documentation string, the second line should be blank, visually separating the summary from the rest of the description. The following lines should be one or more paragraphs describing the object\u2019s calling conventions, its side effects, etc. The Python parser does not strip indentation from multi-line string literals in Python, so tools that process documentation have to strip indentation if desired. This is done using the following convention. The first non-blank line after the first line of the string determines the amount of indentation for the entire documentation string. (We can\u2019t use the first line since it is generally adjacent to the string\u2019s opening quotes so its indentation is not apparent in the string literal.) Whitespace \u201cequivalent\u201d to this indentation is then stripped from the start of all",
+          "score": 0.6482152756676489
+        },
+        {
+          "doc_id": "controlflow",
+          "chunk_id": "32",
+          "title": "More Control Flow Tools",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+          "text": "lines of the string. Lines that are indented less should not occur, but if they occur all their leading whitespace should be stripped. Equivalence of whitespace should be tested after expansion of tabs (to 8 spaces, normally). Here is an example of a multi-line docstring: >>> def my_function(): ... \"\"\"Do nothing, but document it. ... ... No, really, it doesn't do anything. ... \"\"\" ... pass ... >>> print(my_function.__doc__) Do nothing, but document it. No, really, it doesn't do anything. 4.9.8. Function Annotations Function annotations are completely optional metadata information about the types used by user-defined functions (see PEP 3107 and PEP 484 for more information). Annotations are stored in the __annotations__ attribute of the function as a dictionary and have no effect on any other part of the function. Parameter annotations are defined by a colon after the parameter name, followed by an expression evaluating to the value of the annotation. Return annotations are defined by a literal ->,",
+          "score": 0.6215854024982124
+        },
+        {
+          "doc_id": "datastructures",
+          "chunk_id": "21",
+          "title": "Data Structures",
+          "url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+          "text": "their arguments are evaluated from left to right, and evaluation stops as soon as the outcome is determined. For example, if A and C are true but B is false, A and B and C does not evaluate the expression C. When used as a general value and not as a Boolean, the return value of a short-circuit operator is the last evaluated argument. It is possible to assign the result of a comparison or other Boolean expression to a variable. For example, >>> string1, string2, string3 = '', 'Trondheim', 'Hammer Dance' >>> non_null = string1 or string2 or string3 >>> non_null 'Trondheim' Note that in Python, unlike C, assignment inside expressions must be done explicitly with the walrus operator :=. This avoids a common class of problems encountered in C programs: typing = in an expression when == was intended. 5.8. Comparing Sequences and Other Types Sequence objects typically may be compared to other objects with the same sequence",
+          "score": 0.6058746121995064
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "split": "test",
+      "question": "How do I activate a virtual environment on a Mac?",
+      "expected_doc_ids": "venv",
+      "section_hint": "Creating Virtual Environments",
+      "verified": "yes",
+      "evidence_note": "12.2 Creating Virtual Environments: source tutorial-env/bin/activate activates the example environment on macOS.",
+      "source_url": "https://docs.python.org/3.12/tutorial/venv.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.028905624989420176,
+      "answer_seconds": 6.651041833916679,
+      "answer": "[2] Virtual Environments and Packages\n12.2. Creating Virtual Environments The module used to create and manage virtual environments is called venv. venv will install the Python version from which the command was run (as reported by the --version option). For instance, executing the command with python3.12 will install version 3.12. To create a virtual environment, decide upon a directory where you want to place it, and run the venv module as a script with the directory path: python -m venv tutorial-env This will create the tutorial-env directory if it doesn\u2019t exist, and also create directories inside it containing a copy of the Python interpreter and various supporting files. A common directory location for a virtual environment is .venv. This name keeps the directory\n\n[3] Virtual Environments and Packages\n12.1. Introduction Python applications will often use packages and modules that don\u2019t come as part of the standard library. Applications will sometimes need a specific version of a library, because the application may require that a particular bug has been fixed or the application may be written using an obsolete version of the library\u2019s interface. This means it may not be possible for one Python installation to meet the requirements of every application. If application A needs version 1.0 of a particular module but application B needs version 2.0, then the requirements are in conflict and installing either version 1.0 or 2.0 will leave one application unable to run. The solution for this problem is to create a virtual environment, a self-contained directory tree that contains a Python installation for a particular version of Python, plus a number of additional packages. Different applications can then use different virtual environments. To resolve the earlier",
+      "top_5_chunks": [
+        {
+          "doc_id": "venv",
+          "chunk_id": "2",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "typically hidden in your shell and thus out of the way while giving it a name that explains why the directory exists. It also prevents clashing with .env environment variable definition files that some tooling supports. Once you\u2019ve created a virtual environment, you may activate it. On Windows, run: tutorial-env\\Scripts\\activate On Unix or MacOS, run: source tutorial-env/bin/activate (This script is written for the bash shell. If you use the csh or fish shells, there are alternate activate.csh and activate.fish scripts you should use instead.) Activating the virtual environment will change your shell\u2019s prompt to show what virtual environment you\u2019re using, and modify the environment so that running python will get you that particular version and installation of Python. For example: $ source ~/envs/tutorial-env/bin/activate (tutorial-env) $ python Python 3.5.1 (default, May 6 2016, 10:59:36) ... >>> import sys >>> sys.path ['', '/usr/local/lib/python35.zip', ..., '~/envs/tutorial-env/lib/python3.5/site-packages'] >>> To deactivate a virtual environment, type: deactivate into the terminal. 12.3. Managing Packages with pip You",
+          "score": 0.766689604950101
+        },
+        {
+          "doc_id": "venv",
+          "chunk_id": "1",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "conflicting requirements, application A can have its own virtual environment with version 1.0 installed while application B has another virtual environment with version 2.0. If application B requires a library be upgraded to version 3.0, this will not affect application A\u2019s environment. 12.2. Creating Virtual Environments The module used to create and manage virtual environments is called venv. venv will install the Python version from which the command was run (as reported by the --version option). For instance, executing the command with python3.12 will install version 3.12. To create a virtual environment, decide upon a directory where you want to place it, and run the venv module as a script with the directory path: python -m venv tutorial-env This will create the tutorial-env directory if it doesn\u2019t exist, and also create directories inside it containing a copy of the Python interpreter and various supporting files. A common directory location for a virtual environment is .venv. This name keeps the directory",
+          "score": 0.7066086940394709
+        },
+        {
+          "doc_id": "venv",
+          "chunk_id": "0",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "12. Virtual Environments and Packages 12.1. Introduction Python applications will often use packages and modules that don\u2019t come as part of the standard library. Applications will sometimes need a specific version of a library, because the application may require that a particular bug has been fixed or the application may be written using an obsolete version of the library\u2019s interface. This means it may not be possible for one Python installation to meet the requirements of every application. If application A needs version 1.0 of a particular module but application B needs version 2.0, then the requirements are in conflict and installing either version 1.0 or 2.0 will leave one application unable to run. The solution for this problem is to create a virtual environment, a self-contained directory tree that contains a Python installation for a particular version of Python, plus a number of additional packages. Different applications can then use different virtual environments. To resolve the earlier example of",
+          "score": 0.6557332890953093
+        },
+        {
+          "doc_id": "venv",
+          "chunk_id": "4",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "version number to get that version, or you can run python -m pip install --upgrade to upgrade the package to the latest version: (tutorial-env) $ python -m pip install --upgrade requests Collecting requests Installing collected packages: requests Found existing installation: requests 2.6.0 Uninstalling requests-2.6.0: Successfully uninstalled requests-2.6.0 Successfully installed requests-2.7.0 python -m pip uninstall followed by one or more package names will remove the packages from the virtual environment. python -m pip show will display information about a particular package: (tutorial-env) $ python -m pip show requests --- Metadata-Version: 2.0 Name: requests Version: 2.7.0 Summary: Python HTTP for Humans. Home-page: http://python-requests.org Author: Kenneth Reitz Author-email: me@kennethreitz.com License: Apache 2.0 Location: /Users/akuchling/envs/tutorial-env/lib/python3.4/site-packages Requires: python -m pip list will display all of the packages installed in the virtual environment: (tutorial-env) $ python -m pip list novas (3.1.1.3) numpy (1.9.2) pip (7.0.3) requests (2.7.0) setuptools (16.0) python -m pip freeze will produce a similar list of the installed packages, but the output uses",
+          "score": 0.6326693830595335
+        },
+        {
+          "doc_id": "venv",
+          "chunk_id": "3",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "can install, upgrade, and remove packages using a program called pip. By default pip will install packages from the Python Package Index. You can browse the Python Package Index by going to it in your web browser. pip has a number of subcommands: \u201cinstall\u201d, \u201cuninstall\u201d, \u201cfreeze\u201d, etc. (Consult the Installing Python Modules guide for complete documentation for pip.) You can install the latest version of a package by specifying a package\u2019s name: (tutorial-env) $ python -m pip install novas Collecting novas Downloading novas-3.1.1.3.tar.gz (136kB) Installing collected packages: novas Running setup.py install for novas Successfully installed novas-3.1.1.3 You can also install a specific version of a package by giving the package name followed by == and the version number: (tutorial-env) $ python -m pip install requests==2.6.0 Collecting requests==2.6.0 Using cached requests-2.6.0-py2.py3-none-any.whl Installing collected packages: requests Successfully installed requests-2.6.0 If you re-run this command, pip will notice that the requested version is already installed and do nothing. You can supply a different",
+          "score": 0.6292472976450441
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "split": "test",
+      "question": "How can I save installed package versions and install them elsewhere?",
+      "expected_doc_ids": "venv",
+      "section_hint": "Managing Packages with pip",
+      "verified": "yes",
+      "evidence_note": "12.3 Managing Packages: pip freeze records installed versions; pip install -r installs from that file.",
+      "source_url": "https://docs.python.org/3.12/tutorial/venv.html",
+      "reviewed_by": "AI-assisted source review 2026-11-23; not independent human validation",
+      "hit_at_5": true,
+      "retrieval_seconds": 0.030166707932949066,
+      "answer_seconds": 7.028450957965106,
+      "answer": "[2] Virtual Environments and Packages\nYou can save installed package versions and install them elsewhere by creating a requirements.txt file. This file lists all the packages installed in the virtual environment, along with their versions. You can then commit this file to version control and use it to install the packages in other environments.\n\n[4] Modules\nFor example, you can create a requirements.txt file with the following content:\n```\nnovas==3.1.1.3\nnumpy==1.9.2\nrequests==2.7.0\n```\nThis file lists the installed packages and their versions. You can then commit this file to your version control system and use it to install the packages in other environments.\n\n[5] Virtual Environments and Packages\nYou can also use the `pip freeze` command to generate a requirements.txt file. This command lists all the packages installed in the virtual environment, along with their versions. You can then use this file to install the packages in other environments.\n\n[3] Virtual Environments and Packages\nYou can also upgrade a package to the latest version by running `python -m pip install --upgrade <package_name>`. This command upgrades the package to the latest version, without removing the existing package.\n\n[4] Modules\nYou can uninstall a package by running `python -m pip uninstall <package_name>`. This command removes the package from the virtual environment.\n\n[5] Virtual Environments and Packages\nYou can also use the `pip show` command to display information about a package, including its version. This command can be used to verify that a package is installed correctly and to check for any conflicts with other packages.",
+      "top_5_chunks": [
+        {
+          "doc_id": "venv",
+          "chunk_id": "3",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "can install, upgrade, and remove packages using a program called pip. By default pip will install packages from the Python Package Index. You can browse the Python Package Index by going to it in your web browser. pip has a number of subcommands: \u201cinstall\u201d, \u201cuninstall\u201d, \u201cfreeze\u201d, etc. (Consult the Installing Python Modules guide for complete documentation for pip.) You can install the latest version of a package by specifying a package\u2019s name: (tutorial-env) $ python -m pip install novas Collecting novas Downloading novas-3.1.1.3.tar.gz (136kB) Installing collected packages: novas Running setup.py install for novas Successfully installed novas-3.1.1.3 You can also install a specific version of a package by giving the package name followed by == and the version number: (tutorial-env) $ python -m pip install requests==2.6.0 Collecting requests==2.6.0 Using cached requests-2.6.0-py2.py3-none-any.whl Installing collected packages: requests Successfully installed requests-2.6.0 If you re-run this command, pip will notice that the requested version is already installed and do nothing. You can supply a different",
+          "score": 0.6955264857619761
+        },
+        {
+          "doc_id": "venv",
+          "chunk_id": "0",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "12. Virtual Environments and Packages 12.1. Introduction Python applications will often use packages and modules that don\u2019t come as part of the standard library. Applications will sometimes need a specific version of a library, because the application may require that a particular bug has been fixed or the application may be written using an obsolete version of the library\u2019s interface. This means it may not be possible for one Python installation to meet the requirements of every application. If application A needs version 1.0 of a particular module but application B needs version 2.0, then the requirements are in conflict and installing either version 1.0 or 2.0 will leave one application unable to run. The solution for this problem is to create a virtual environment, a self-contained directory tree that contains a Python installation for a particular version of Python, plus a number of additional packages. Different applications can then use different virtual environments. To resolve the earlier example of",
+          "score": 0.6512709520947308
+        },
+        {
+          "doc_id": "venv",
+          "chunk_id": "4",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "version number to get that version, or you can run python -m pip install --upgrade to upgrade the package to the latest version: (tutorial-env) $ python -m pip install --upgrade requests Collecting requests Installing collected packages: requests Found existing installation: requests 2.6.0 Uninstalling requests-2.6.0: Successfully uninstalled requests-2.6.0 Successfully installed requests-2.7.0 python -m pip uninstall followed by one or more package names will remove the packages from the virtual environment. python -m pip show will display information about a particular package: (tutorial-env) $ python -m pip show requests --- Metadata-Version: 2.0 Name: requests Version: 2.7.0 Summary: Python HTTP for Humans. Home-page: http://python-requests.org Author: Kenneth Reitz Author-email: me@kennethreitz.com License: Apache 2.0 Location: /Users/akuchling/envs/tutorial-env/lib/python3.4/site-packages Requires: python -m pip list will display all of the packages installed in the virtual environment: (tutorial-env) $ python -m pip list novas (3.1.1.3) numpy (1.9.2) pip (7.0.3) requests (2.7.0) setuptools (16.0) python -m pip freeze will produce a similar list of the installed packages, but the output uses",
+          "score": 0.6439761397583608
+        },
+        {
+          "doc_id": "modules",
+          "chunk_id": "9",
+          "title": "Modules",
+          "url": "https://docs.python.org/3.12/tutorial/modules.html",
+          "text": "line. Second, it does not check the cache if there is no source module. To support a non-source (compiled only) distribution, the compiled module must be in the source directory, and there must not be a source module. Some tips for experts: You can use the -O or -OO switches on the Python command to reduce the size of a compiled module. The -O switch removes assert statements, the -OO switch removes both assert statements and __doc__ strings. Since some programs may rely on having these available, you should only use this option if you know what you\u2019re doing. \u201cOptimized\u201d modules have an opt- tag and are usually smaller. Future releases may change the effects of optimization. A program doesn\u2019t run any faster when it is read from a .pyc file than when it is read from a .py file; the only thing that\u2019s faster about .pyc files is the speed with which they are loaded. The module compileall can",
+          "score": 0.6282483421014563
+        },
+        {
+          "doc_id": "venv",
+          "chunk_id": "5",
+          "title": "Virtual Environments and Packages",
+          "url": "https://docs.python.org/3.12/tutorial/venv.html",
+          "text": "the format that python -m pip install expects. A common convention is to put this list in a requirements.txt file: (tutorial-env) $ python -m pip freeze > requirements.txt (tutorial-env) $ cat requirements.txt novas==3.1.1.3 numpy==1.9.2 requests==2.7.0 The requirements.txt can then be committed to version control and shipped as part of an application. Users can then install all the necessary packages with install -r: (tutorial-env) $ python -m pip install -r requirements.txt Collecting novas==3.1.1.3 (from -r requirements.txt (line 1)) ... Collecting numpy==1.9.2 (from -r requirements.txt (line 2)) ... Collecting requests==2.7.0 (from -r requirements.txt (line 3)) ... Installing collected packages: novas, numpy, requests Running setup.py install for novas Successfully installed novas-3.1.1.3 numpy-1.9.2 requests-2.7.0 pip has many more options. Consult the Installing Python Modules guide for complete documentation for pip. When you\u2019ve written a package and want to make it available on the Python Package Index, consult the Python packaging user guide.",
+          "score": 0.6241967996537924
+        }
+      ]
+    }
+  ],
+  "mean_answer_seconds": 4.049481327214744,
+  "p95_answer_seconds": 7.028450957965106
+}

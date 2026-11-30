@@ -1,0 +1,245 @@
+id,question,answer,fully_supported_yes_no,answers_question_yes_no,citation_correct_yes_no,notes,reviewed_by,human_review_status,source_report
+q03,How do I exit the interactive Python interpreter?,"According to the excerpts, you can exit the interactive Python interpreter by typing:
+
+1. `quit()`
+2. `exit()`
+
+If you don't see any output, you can also exit the interpreter by typing `Control-P` (or `Control-Z` on Windows) at the primary prompt.",no,no,no,"Fails: passage [1] identifies Control-P as a line-editing check, not an exit shortcut. quit() is supported, but the additional incorrect instruction makes the whole answer fail. exit() is not established by these excerpts. No numbered citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q04,How do I run a Python module as a script from the command line?,"You can run a Python module as a script from the command line by using the `python -m module_name [arg1 arg2 ...]` syntax, where `module_name` is the name of the Python module you want to run, and `arg1 arg2 ...` are any additional arguments you want to pass to the module.
+
+For example, if you have a Python module called `math_utils` with a script called `add.py` that contains the following code:
+```python
+def add(a, b):
+    return a + b
+```
+You can run `add.py` from the command line like this:
+```
+python -m math_utils add 2 3
+```
+This will execute the `add` function with arguments `2` and `3`, and print the result to the console.
+
+Alternatively, you can also use the `python -c` command to execute a Python statement as a script. For example:
+```
+python -c ""print('Hello, World!')""
+```
+This will print ""Hello, World!"" to the console.
+
+Note that you can also use the `python -i` command to enter interactive mode after running a script. For example:
+```
+python -i add.py 2 3
+```
+This will start an interactive Python shell, where you can enter commands and see the results of your calculations.",no,no,no,"Fails: python -m syntax is correct, but defining add() does not call it or print results; python -m math_utils add 2 3 does not automatically invoke add.py or its function. Passages [1] and [3] support module execution, not this invented example. No numbered citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q07,How can I write a string over multiple lines?,"You can write a string over multiple lines by using triple quotes (""""""..."""""") or adding a newline character (\n) at the end of the string.",yes,yes,no,"Passes support and correctness: [2] and [5] support triple-quoted multiline literals; [2] also supports newline escapes. The phrase at the end is imprecise (a trailing newline terminates a line rather than placing further text on another line), but the triple-quote method directly answers the question. No numbered citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q08,What happens if I try to change a character inside a string?,"None of the provided excerpts mention what happens if you try to change a character inside a string. However, based on the context and the information provided in the excerpts, it appears that attempting to change a character inside a string will result in an error or unexpected behavior.",no,no,no,"Fails: acknowledges that the excerpts lack the relevant information, then speculates about error or unexpected behavior. The returned introduction passage [5] concerns multiline literals, not immutability/item assignment. This is not a clean abstention and does not sufficiently answer the question. No citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q11,When does the else clause of a for loop run?,"The else clause of a for loop runs after the loop finishes its final iteration, regardless of whether a break occurred or not.",no,no,no,"Fails: the claim regardless of whether a break occurred directly contradicts passage [1], which says break skips else. No citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q12,Why can a mutable default argument cause unexpected results?,"[1] A mutable default argument can cause unexpected results because it can be modified after the function has been defined. In the example, the default value of the variable `L` is a list, which is mutable. When the function `f` is called with `a=1`, the list `L` is created and its contents are appended to. However, when the function is called again with `a=2`, the list `L` has already been modified, and its contents are now `[1, 2]`. This can cause unexpected results if the function is called multiple times with different values of `a`.
+
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2] Modules
+[2]",no,no,no,Fails: [1] states the default is evaluated at definition time; the answer says the list is created when the first call occurs. It explains accumulation partly correctly but contains that material timing error and a long repetition loop. Citation [1] does not support its creation-time claim.,"ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q15,How do I iterate over dictionary keys and values together?,"[1] Data Structures
+You can iterate over dictionary keys and values together using the items() method. This method returns an iterator that produces tuples containing the key and value from the dictionary. Here's an example:
+
+```python
+>>> knights = {'gallahad': 'the pure', 'robin': 'the brave'}
+>>> for k, v in knights.items():
+...     print(k, v)
+...
+gallahad the pure
+robin the brave
+```
+
+[2] Data Structures
+This will print the keys and values of the dictionary in a single line, separated by spaces. If you want to print them on separate lines, you can use the join() function:
+
+```python
+>>> for k, v in knights.items():
+...     print(k, v)
+...
+gallahad the pure
+robin the brave
+```
+
+[3] Data Structures
+If you want to iterate over the keys and values in a specific order, you can use the sorted() function to sort the dictionary items before iterating over them:
+
+```python
+>>> knights = {'gallahad': 'the pure', 'robin': 'the brave'}
+>>> sorted(knights.items())
+[('gallahad', 'the pure'), ('robin', 'the brave')]
+>>> for k, v in sorted(knights.items()):
+...     print(k, v)
+...
+gallahad the pure
+robin the brave
+```
+
+[4] Input and Output
+This is particularly useful in combination with the built-in function vars(), which returns a dictionary containing all local variables:
+
+```python
+>>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 8637678",no,no,no,"Fails: the items() loop is useful, but items() returns a view rather than an iterator. The join() suggestion is unsupported and absent from its own example. The last code block is unfinished. Citations do not support all attributed claims.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q16,Why is collections.deque preferable to a list for a queue?,"[1] Data Structures
+The collections.deque is preferable to a list for a queue because it has fast appends and pops from both ends, making it more efficient for this purpose. While appends and pops from the end of a list are fast, doing inserts or pops from the beginning of a list is slow because all of the other elements have to be shifted by one.",yes,yes,yes,Passes all checks: correctly explains fast operations at both deque ends and slow list-front operations requiring shifts. Citation [1] directly supports the explanation.,"ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q19,How can code run only when a module is executed as a script?,"According to the excerpts, code can run only when a module is executed as a script by adding the following code at the end of the module:
+
+```python
+if __name__ == ""__main__"":
+    import sys
+    fib(int(sys.argv[1]))
+```
+
+This code checks if the module is being executed as a script (i.e., `__name__ == ""__main__""`), and if so, imports the `sys` module and calls the `fib` function with the first argument (`sys.argv[1]`).",yes,yes,no,"Passes support and correctness: [1] and [4] show the __main__ guard and the same fib/sys.argv example. The example assumes fib exists and an argument is supplied, as in the source context. No claim that the if itself imports the module. No numbered citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q20,What are relative imports inside packages?,"According to the excerpts, relative imports inside packages are imports that use leading dots (.) to indicate the current and parent packages involved in the relative import. This is similar to how relative imports work in modules, but with a focus on package-level imports.",yes,yes,no,Passes support and correctness: [1]-[2] establish leading dots for current/parent package references. The second sentence is vague and unnecessary but is treated as imprecise phrasing rather than a materially false procedural claim; remove it in a future answer. No numbered citations.,"ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q23,Why should I open a file using a with statement?,"According to the excerpts, you should open a file using a with statement for several reasons:
+
+1. Ensures the file is closed promptly, even if an exception is raised.
+2. Reduces the risk of leaving the file open for an indeterminate amount of time, which can be a problem in larger applications.
+3. Allows for clean-up actions to be performed automatically, such as closing the file or releasing external resources, regardless of whether the operation was successful or failed.
+4. Provides a more concise and readable way to open files, as it eliminates the need to write try-finally blocks or manually close the file.
+
+Overall, using a with statement can help you write more robust and efficient code that is better suited for larger applications and more complex use cases.",yes,yes,no,"Passes support and correctness: [1], [2] and [5] support automatic cleanup even on exceptions, avoiding indefinitely open files, and shorter code than explicit try/finally. Readability/efficiency is interpreted as qualitative code-maintenance commentary, not a measured speed claim. No numbered citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q24,What does opening a file in w mode do to existing contents?,"Opening a file in 'w' mode (write only) does not affect existing contents. According to the excerpts, when you open a file in 'w' mode, you can only write to the file, and any data written to the file is automatically added to the end. This means that existing contents of the file are not modified or altered in any way.",no,no,no,Fails: [1] explicitly states that w erases an existing file; the answer instead describes a/append mode and says contents are unaffected. No citations.,"ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q27,When does the finally clause execute?,"The finally clause executes when the try statement completes, regardless of whether an exception was thrown or not.",yes,yes,no,"Passes support and correctness: [1]-[3] support execution of finally as the try statement completes, whether or not an exception occurs. Concise and sufficient for the question. No numbered citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q28,How do I define a custom exception class?,"You can define a custom exception class by creating a new class that inherits from the built-in `Exception` class. Here's an example:
+```
+class CustomException(Exception):
+    pass
+```
+This defines a new exception class `CustomException` that inherits from `Exception`. You can then use this class to raise custom exceptions in your code.
+
+For example:
+```
+try:
+    # code that might raise an exception
+except CustomException as e:
+    print(f""Caught custom exception: {type(e)}: {e}"")
+```
+Note that you can also define custom exception classes with specific attributes, such as `args` or `kwargs`, to provide more information about the exception.
+
+Alternatively, you can define custom exception classes by creating a new class that inherits from `Exception` and adds additional attributes or methods. For example:
+```
+class CustomException(Exception):
+    def __init__(self, message, code=None, details=None):
+        self.message = message
+        self.code = code
+        self.details = details
+
+    def get_details(self):
+        return self.details
+```
+You can then use this class to raise custom exceptions in your code:
+```
+try:
+    # code that might raise an exception
+except CustomException as e:
+    print(f""Caught custom exception: {e.message}"")
+```
+This allows you to provide additional information about the exception, such as a code or details, when it's raised.",no,no,no,"Fails under the same strict code-example rule used for baseline: the basic Exception subclass is correct and supported by [2], but the try suites contain comments only and are invalid Python. Additional attributes are permitted; they do not repair the invalid examples. No citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q31,How can a subclass override a method?,"[1] Classes
+A subclass can override a method by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.
+
+[2] Classes
+When a subclass overrides a method, it can do so by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.
+
+[3] Classes
+A subclass can override a method by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.
+
+[4] Classes
+A subclass can override a method by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.
+
+[5] Classes
+A subclass can override a method by defining a new method with the same name, signature, and return type as the original method. The new method will be called when the original method is invoked, and it will have access to the same attributes and variables as the original method.",no,no,no,Fails: claims an identical signature/return type and access to the same variables are required/guaranteed. Python overriding does not impose those requirements; [5] even shows an overriding method with a changed signature. Repeated citations do not support these claims.,"ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q32,How does yield work in a generator?,"According to the excerpts, yield works in a generator by automatically returning data to the caller when the generator is executed. Here's a step-by-step explanation:
+
+1. When a generator is created, the `__iter__()` method is called, which returns an iterator object.
+2. When the `__next__()` method is called on the iterator object, it checks if there are any remaining values to return.
+3. If there are no remaining values, it raises a `StopIteration` exception, indicating that the generator has finished producing values.
+4. If there are remaining values, the `__next__()` method returns the next value from the generator and decrements the `index` variable.
+5. The `__iter__()` method is called again to resume the iteration from the last yielded value.
+
+In other words, yield allows the generator to remember its state and resume execution from where it left off, making it easy to implement iterators that can produce a sequence of values on demand.",no,no,no,"Fails: mixes a class iterator example into generic generator behavior, incorrectly says __iter__ resumes execution, and assumes a decrementing index for all generators. [1]-[2] support resumption by next()/__next__ and saved state. No citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q35,What does the glob module do?,[1] The glob module provides a function for making file lists from directory wildcard searches.,yes,yes,yes,"Passes all checks: correct concise explanation of wildcard file searches, supported by citation [1].","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q36,How can doctest check examples inside documentation strings?,"[1] Brief Tour of the Standard Library
+doctest can check examples inside documentation strings by using the `doctest.testmod()` function. This function automatically validates the embedded tests in a module's docstrings.",yes,yes,yes,"Passes all checks: identifies doctest.testmod() as the function validating examples embedded in module docstrings, directly supported by [1]. This supplies the execution step missing from baseline.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q39,How do I activate a virtual environment on a Mac?,"According to the excerpts, on a Mac, you can activate a virtual environment by running the following command:
+
+On Unix or MacOS, run: source tutorial-env/bin/activate (This script is written for the bash shell. If you use the csh or fish shells, there are alternate activate.csh and activate.fish scripts you should use instead.)
+
+This will change your shell's prompt to show what virtual environment you're using, and modify the environment so that running Python will get you that particular version and installation of Python.",yes,yes,no,"Passes support and correctness: correctly gives source tutorial-env/bin/activate and explains activation, all supported by [1]-[2]. No numbered citations.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
+q40,How can I save installed package versions and install them elsewhere?,"[1] Virtual Environments and Packages
+You can save installed package versions and install them elsewhere by using the `pip show` command. This command will display information about a particular package, including its version, metadata, and dependencies.
+
+For example, to save the version of the `requests` package you installed earlier, you can run the following command:
+```
+python -m pip show requests
+```
+This will display the following information:
+```
+Metadata-Version: 2.0
+Name: requests
+Version: 2.7.0
+Summary: Python HTTP for Humans.
+Home-page: http://python-requests.org
+Author: Kenneth Reitz
+Author-email: me@kennethreitz.com
+License: Apache 2.0
+Location: /Users/akuchling/envs/tutorial-env/lib/python3.4/site-packages
+Requires: python -m pip list
+```
+You can then use this information to install the `requests` package on another virtual environment or on your system.
+
+[2] Virtual Environments and Packages
+To install a package on another virtual environment, you can use the `pip install` command followed by the package name and version. For example:
+```
+python -m pip install requests==2.7.0
+```
+This will install the `requests` package with version `2.7.0` on the current virtual environment.
+
+[3] Virtual Environments and Packages
+If you want to install a package on a different virtual environment, you can use the `python -m pip install` command followed by the package name and version. For example:
+```
+python -m pip install requests==2.7.0 -r requirements.txt
+``",no,no,no,"Fails: does not give the complete freeze-to-file/install-from-file workflow. Copies a malformed Requires field from flattened source text; mixes package details with workflow instructions and ends with an unfinished code fence. [2] is introductory background and does not support its attributed installation command. [3] contains install -r, but the overall claims/citations remain insufficient.","ChatGPT AI-assisted review, 2026-11-28; same baseline whole-answer rubric",pending,eval_candidate_test_20261125T053423_566565Z.json
